@@ -1,0 +1,777 @@
+﻿<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Arth | Creative Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@400;700;800&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-color: #5B6EFF; 
+            --card-bg: #E6E6E6;   
+            --accent-orange: #FF5E3A; 
+            --accent-pink: #FA8CFF;   
+            --text-main: #111111;
+            --text-dim: #555555;
+            --border-color: #111111;
+            --radius-lg: 32px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            cursor: crosshair;
+        }
+
+        
+        .stage {
+            perspective: 1200px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .layer-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.1s linear;
+            will-change: transform;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px) rotateX(10deg);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+
+        
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        .display-text {
+            font-size: clamp(3rem, 8vw, 8rem);
+            letter-spacing: -0.02em;
+        }
+
+        .label-text {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .parenthetical {
+            display: inline-block;
+            color: var(--text-main);
+        }
+        
+        .parenthetical::before { content: '( '; color: var(--text-dim); }
+        .parenthetical::after { content: ' )'; color: var(--text-dim); }
+
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-pill {
+            border: 1px solid var(--text-main);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .brand-pill:hover {
+            background: var(--accent-orange);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .nav-meta {
+            text-align: right;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        
+        .hero-section {
+            padding: 4rem 2rem 8rem;
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 90%;
+        }
+
+        
+        .vector-star {
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            width: 300px;
+            height: 300px;
+            stroke: var(--accent-orange);
+            stroke-width: 2;
+            fill: none;
+            animation: spin-slow 20s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .vector-star path {
+            vector-effect: non-scaling-stroke;
+        }
+
+        
+        .sticker {
+            position: absolute;
+            bottom: 10%;
+            left: 15%;
+            width: 140px;
+            height: 140px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-15deg);
+            z-index: 3;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+        }
+
+        .sticker-text {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 1.2;
+            transform: rotate(15deg); 
+        }
+
+        
+        .marquee-strip {
+            background: #fff;
+            color: var(--accent-blue);
+            padding: 0.8rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            padding-left: 2rem;
+        }
+
+        .marquee-content span {
+            margin: 0 1rem;
+        }
+
+        .separator { color: var(--accent-orange); }
+
+        
+        .stats-section {
+            background: var(--accent-orange);
+            color: #fff;
+            padding: 4rem 2rem;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0; 
+            margin-top: -2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .bio-text {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            max-width: 800px;
+            font-family: var(--font-body);
+        }
+
+        
+        .projects-section {
+            background: var(--card-bg);
+            padding: 6rem 2rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #fff;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: scale(0.98);
+        }
+
+        .project-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid #000;
+            border-radius: 50px;
+            background: transparent;
+        }
+
+        .project-body {
+            padding: 3rem 2rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F5F5F5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .project-visual {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 2px 2px, black 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        .project-number {
+            font-family: var(--font-display);
+            font-size: 8rem;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+        }
+
+        
+        .stack-section {
+            padding: 4rem 2rem;
+            background: #fff;
+        }
+
+        .stack-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stack-pill {
+            font-size: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: var(--font-display);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .stack-pill:hover {
+            background: var(--bg-color);
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        
+        .footer-section {
+            background: var(--accent-orange);
+            color: #fff;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-link {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #fff;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            padding-bottom: 1rem;
+            transition: padding 0.3s ease, border-color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            padding-left: 2rem;
+            border-color: #fff;
+        }
+
+        
+        .copy-trigger {
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .copy-feedback {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-15px) rotate(-10deg); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-orange);
+            border-radius: 4px;
+        }
+
+        
+        @media (min-width: 768px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content {
+                max-width: 70%;
+            }
+        }
+        @media (min-width: 1024px) {
+            .project-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div class="main-container" vid="10">
+        
+        
+        <header class="nav-header" vid="11">
+            <div class="brand-pill" vid="12">ARTH</div>
+            <div class="nav-meta" vid="13">
+                CREATIVE DEVELOPER<br vid="14">
+                BASED IN INDIA<br vid="15">
+                AVAILABLE FOR HIRE
+            </div>
+        </header>
+
+        
+        <section class="hero-section stage" vid="16">
+            
+            <svg class="vector-star layer-3d" viewBox="0 0 200 200" style="transform: translateZ(-50px);" vid="17">
+                <path d="M100 0 C120 80 200 100 200 100 C120 120 100 200 100 200 C80 120 0 100 0 100 C80 80 100 0 100 0 Z" vid="18"></path>
+                <path d="M100 20 C115 80 180 100 180 100 C115 120 100 180 100 180 C85 120 20 100 20 100 C85 80 100 20 100 20 Z" stroke-opacity="0.5" vid="19"></path>
+            </svg>
+
+            <div class="hero-content layer-3d" vid="20">
+                <h1 class="display-text reveal-on-scroll active" vid="21">
+                    <span class="parenthetical" vid="22">WE BUILD</span><br vid="23">
+                    DIGITAL WORLDS<br vid="24">
+                    WITH <span style="color: var(--accent-orange)" vid="25">CODE</span>
+                </h1>
+                
+                <p class="label-text" style="margin-top: 2rem; max-width: 400px; line-height: 1.6;" vid="26">
+                    17-year-old developer from India exploring the intersection of code, creativity, and community.
+                </p>
+            </div>
+
+            
+            <div class="sticker layer-3d" style="transform: translateZ(20px);" vid="27">
+                <div class="sticker-text" vid="28">
+                    AI-VIBE<br vid="29">CODER<br vid="30">2026
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="marquee-strip" vid="31">
+            <div class="marquee-content" vid="32">
+                CREATIVE WEB DEVELOPER <span class="separator" vid="33">*</span> 
+                MINECRAFT SERVER ECOSYSTEMS <span class="separator" vid="34">*</span> 
+                NEXT.JS <span class="separator" vid="35">*</span> 
+                REACT <span class="separator" vid="36">*</span> 
+                DISCORD BOTS <span class="separator" vid="37">*</span>
+                CREATIVE WEB DEVELOPER <span class="separator" vid="38">*</span> 
+                MINECRAFT SERVER ECOSYSTEMS <span class="separator" vid="39">*</span> 
+                NEXT.JS <span class="separator" vid="40">*</span> 
+                REACT <span class="separator" vid="41">*</span> 
+                DISCORD BOTS <span class="separator" vid="42">*</span>
+            </div>
+            <div class="marquee-content" aria-hidden="true" vid="43">
+                CREATIVE WEB DEVELOPER <span class="separator" vid="44">*</span> 
+                MINECRAFT SERVER ECOSYSTEMS <span class="separator" vid="45">*</span> 
+                NEXT.JS <span class="separator" vid="46">*</span> 
+                REACT <span class="separator" vid="47">*</span> 
+                DISCORD BOTS <span class="separator" vid="48">*</span>
+                CREATIVE WEB DEVELOPER <span class="separator" vid="49">*</span> 
+                MINECRAFT SERVER ECOSYSTEMS <span class="separator" vid="50">*</span> 
+                NEXT.JS <span class="separator" vid="51">*</span> 
+                REACT <span class="separator" vid="52">*</span> 
+                DISCORD BOTS <span class="separator" vid="53">*</span>
+            </div>
+        </div>
+
+        
+        <section class="stats-section" vid="54">
+            <div class="stats-grid reveal-on-scroll" vid="55">
+                <div class="stat-item" vid="56">
+                    <h3 vid="57">3+</h3>
+                    <p vid="58">Years Coding</p>
+                </div>
+                <div class="stat-item" vid="59">
+                    <h3 vid="60">5+</h3>
+                    <p vid="61">Projects Built</p>
+                </div>
+                <div class="stat-item" vid="62">
+                    <h3 vid="63">&#8734;</h3>
+                    <p vid="64">Curiosity Level</p>
+                </div>
+            </div>
+
+            <div class="bio-text reveal-on-scroll" vid="65">
+                <p vid="66">My journey spans web development, AI exploration, and gaming platforms &mdash; always learning, always building, always pushing boundaries. From crafting web applications to building Minecraft server ecosystems.</p>
+            </div>
+        </section>
+
+        
+        <section class="stack-section" vid="67">
+            <p class="label-text parenthetical" vid="68">TOOLKIT</p>
+            <div class="stack-cloud reveal-on-scroll" vid="69">
+                <span class="stack-pill" vid="70">React</span>
+                <span class="stack-pill" vid="71">TypeScript</span>
+                <span class="stack-pill" vid="72">Next.js</span>
+                <span class="stack-pill" vid="73">Tailwind</span>
+                <span class="stack-pill" vid="74">Node.js</span>
+                <span class="stack-pill" vid="75">Python</span>
+                <span class="stack-pill" vid="76">HTML/CSS</span>
+                <span class="stack-pill" vid="77">Discord.js</span>
+                <span class="stack-pill" vid="78">Git</span>
+            </div>
+        </section>
+
+        
+        <section class="projects-section" vid="79">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;" vid="80">
+                <h2 class="reveal-on-scroll" style="font-size: 3rem;" vid="81">SELECTED<br vid="82">WORK</h2>
+                <span class="label-text reveal-on-scroll" vid="83">SCROLL TO EXPLORE</span>
+            </div>
+
+            <div class="project-grid" vid="84">
+                
+                
+                <article class="project-card reveal-on-scroll" vid="85">
+                    <div class="project-header" vid="86">
+                        <span class="label-text" vid="87">APP</span>
+                        <div class="parenthetical" style="font-size: 0.7rem;" vid="88">IN DEV</div>
+                    </div>
+                    <div class="project-body" vid="89">
+                        <div class="project-visual" vid="90"></div>
+                        <div class="project-number" vid="91">01</div>
+                        <h3 vid="92">Parental App</h3>
+                    </div>
+                    <div style="padding: 1.5rem;" vid="93">
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;" vid="94">Comprehensive parental control and monitoring for child safety with real-time tracking.</p>
+                        <div class="project-tags" vid="95">
+                            <span class="tag" vid="96">React Native</span>
+                            <span class="tag" vid="97">Firebase</span>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="project-card reveal-on-scroll" style="transition-delay: 0.1s" vid="98">
+                    <div class="project-header" vid="99">
+                        <span class="label-text" vid="100">WEB PLATFORM</span>
+                        <div class="parenthetical" style="font-size: 0.7rem;" vid="101">2023</div>
+                    </div>
+                    <div class="project-body" vid="102">
+                        <div class="project-visual" vid="103"></div>
+                        <div class="project-number" vid="104">02</div>
+                        <h3 vid="105">School Sys</h3>
+                    </div>
+                    <div style="padding: 1.5rem;" vid="106">
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;" vid="107">Full-stack administration handling students, teachers, grades, and scheduling.</p>
+                        <div class="project-tags" vid="108">
+                            <span class="tag" vid="109">Next.js</span>
+                            <span class="tag" vid="110">PostgreSQL</span>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="project-card reveal-on-scroll" style="transition-delay: 0.2s" vid="111">
+                    <div class="project-header" vid="112">
+                        <span class="label-text" vid="113">GAMING</span>
+                        <div class="parenthetical" style="font-size: 0.7rem;" vid="114">LIVE</div>
+                    </div>
+                    <div class="project-body" vid="115">
+                        <div class="project-visual" vid="116"></div>
+                        <div class="project-number" vid="117">03</div>
+                        <h3 vid="118">MC Worlds</h3>
+                    </div>
+                    <div style="padding: 1.5rem;" vid="119">
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;" vid="120">Themed websites for Minecraft communities with live server stats and shops.</p>
+                        <div class="project-tags" vid="121">
+                            <span class="tag" vid="122">WebSockets</span>
+                            <span class="tag" vid="123">API</span>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="project-card reveal-on-scroll" vid="124">
+                    <div class="project-header" vid="125">
+                        <span class="label-text" vid="126">BOTS</span>
+                        <div class="parenthetical" style="font-size: 0.7rem;" vid="127">2023</div>
+                    </div>
+                    <div class="project-body" vid="128">
+                        <div class="project-visual" vid="129"></div>
+                        <div class="project-number" vid="130">04</div>
+                        <h3 vid="131">Discord Dev</h3>
+                    </div>
+                    <div style="padding: 1.5rem;" vid="132">
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;" vid="133">Custom bots with moderation, economy systems, and interactive commands.</p>
+                        <div class="project-tags" vid="134">
+                            <span class="tag" vid="135">Discord.js</span>
+                            <span class="tag" vid="136">Node</span>
+                        </div>
+                    </div>
+                </article>
+
+                 
+                 <article class="project-card reveal-on-scroll" style="transition-delay: 0.1s" vid="137">
+                    <div class="project-header" vid="138">
+                        <span class="label-text" vid="139">INFRASTRUCTURE</span>
+                        <div class="parenthetical" style="font-size: 0.7rem;" vid="140">2022</div>
+                    </div>
+                    <div class="project-body" vid="141">
+                        <div class="project-visual" vid="142"></div>
+                        <div class="project-number" vid="143">05</div>
+                        <h3 vid="144">Server Mgr</h3>
+                    </div>
+                    <div style="padding: 1.5rem;" vid="145">
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;" vid="146">Web-based panel for managing multiple Minecraft servers with one-click deployment.</p>
+                        <div class="project-tags" vid="147">
+                            <span class="tag" vid="148">Docker</span>
+                            <span class="tag" vid="149">Linux</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        
+        <footer class="footer-section" vid="150">
+            <h2 class="label-text parenthetical" vid="151">CONNECT</h2>
+            
+            <div class="footer-links" vid="152">
+                <a href="https://github.com/ArthOfficial" target="_blank" class="footer-link" vid="153">GitHub</a>
+                
+                <div class="copy-trigger" onclick="copyToClipboard('narcogam3x', this)" vid="154">
+                    <a href="#" class="footer-link" vid="155">Discord</a>
+                    <span class="copy-feedback" vid="156">Copied!</span>
+                </div>
+                
+                <div class="copy-trigger" onclick="copyToClipboard('dev.narcox@gmail.com', this)" vid="157">
+                    <a href="mailto:dev.narcox@gmail.com" class="footer-link" vid="158">Email</a>
+                    <span class="copy-feedback" vid="159">Copied!</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.6;" vid="160">
+                <span vid="161">COPYRIGHT 2026 ARTH / NARCO</span>
+                <span vid="162">BASED IN INDIA</span>
+            </div>
+            
+            
+            <svg class="vector-star" viewBox="0 0 200 200" style="bottom: -50px; right: -50px; top: auto; width: 400px; height: 400px; opacity: 0.2; stroke: #fff;" vid="163">
+                <path d="M100 0 C120 80 200 100 200 100 C120 120 100 200 100 200 C80 120 0 100 0 100 C80 80 100 0 100 0 Z" vid="164"></path>
+            </svg>
+        </footer>
+
+    </div>
+
+    <script vid="165">
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        
+        function copyToClipboard(text, element) {
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = element.querySelector('.copy-feedback');
+                feedback.style.opacity = '1';
+                setTimeout(() => {
+                    feedback.style.opacity = '0';
+                }, 2000);
+            });
+            
+            if(element.querySelector('a').getAttribute('href') === '#') {
+                event.preventDefault();
+            }
+        }
+
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+            
+            document.querySelectorAll('.layer-3d').forEach(layer => {
+                const speed = 1; 
+                layer.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px) rotateY(${x * 0.5}deg) rotateX(${y * 0.5}deg)`;
+            });
+        });
+    </script>
+
+</body></html>
+
+
