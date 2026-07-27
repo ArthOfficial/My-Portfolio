@@ -43,7 +43,8 @@ const buildCards = [
   {
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z" />
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M3 9h18M9 21V9" />
       </svg>
     ),
     title: 'Design',
@@ -94,7 +95,7 @@ export default function Skills() {
                 <br />
                 <span style={{ color: 'rgba(255,255,255,0.22)' }}>Actually Build</span>
               </h3>
-              <div className="grid grid-cols-2 gap-5 fx-stagger">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 fx-stagger">
                 {buildCards.map(({ icon, title, desc }) => (
                   <div
                     key={title}

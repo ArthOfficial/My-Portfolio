@@ -62,7 +62,7 @@ export default function Work() {
                 </div>
 
                 <div className={`${reverse ? 'order-1' : 'order-1 md:order-2'} perspective-1000`}>
-                  <div className="relative h-[400px] w-full rounded-2xl overflow-hidden preserve-3d hover-tilt transition-all duration-700 border border-glassBorder bg-glass">
+                  <div className="relative h-[260px] sm:h-[340px] md:h-[400px] w-full rounded-2xl overflow-hidden preserve-3d hover-tilt transition-all duration-700 border border-glassBorder bg-glass">
                     <div
                       className="absolute inset-0"
                       style={{ background: `linear-gradient(135deg, ${accent}22, rgba(5,5,5,0.96))` }}

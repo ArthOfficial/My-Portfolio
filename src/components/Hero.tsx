@@ -95,7 +95,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden perspective-1000"
+      className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden perspective-1000 py-16 md:py-24"
       style={{ isolation: 'isolate' }}
     >
       <canvas
@@ -121,15 +121,15 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container mx-auto px-6 relative text-center" style={{ zIndex: 10 }} id="hero-content">
-        <p className="font-mono text-accentLight text-sm tracking-[0.4em] mb-6 reveal-up">
+      <div className="container mx-auto px-4 sm:px-6 relative text-center max-w-full overflow-hidden" style={{ zIndex: 10 }} id="hero-content">
+        <p className="font-mono text-accentLight text-xs sm:text-sm tracking-[0.4em] mb-6 reveal-up">
           {portfolioData.hero.eyebrow.toUpperCase()}
         </p>
 
         <h1
           ref={titleRef}
           id="hero-title"
-          className="font-outfit font-black text-[15vw] leading-[0.8] tracking-tighter mix-blend-overlay preserve-3d hover-tilt"
+          className="font-outfit font-black text-[15vw] leading-[0.8] tracking-tighter mix-blend-overlay preserve-3d hover-tilt select-none"
         >
           <span className="block reveal-up" style={{ transitionDelay: '0.1s' }}>
             {portfolioData.hero.title}

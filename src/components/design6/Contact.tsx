@@ -92,12 +92,12 @@ export default function Contact() {
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                className="font-display text-2xl font-bold block mb-4"
+                className="font-display text-xl sm:text-2xl font-bold block mb-4 truncate"
               >
                 {display}
               </a>
             ) : (
-              <span className="font-display text-2xl font-bold block mb-4">{display}</span>
+              <span className="font-display text-xl sm:text-2xl font-bold block mb-4 truncate">{display}</span>
             )}
 
             <button
