@@ -50,7 +50,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col justify-end gap-12">
+          <div className="lg:col-span-4 flex flex-col justify-start gap-10 lg:pt-2">
             {portfolioData.about.stats.map(({ value, label }, index) => (
               <div
                 key={label}

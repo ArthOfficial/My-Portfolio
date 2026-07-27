@@ -1,0 +1,1557 @@
+<html lang="en" class="scroll-smooth" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Arth | Creative Web Developer &amp; Digital Architect</title>
+    <style vid="5">
+    
+    #preloader {
+      position: fixed; inset: 0; z-index: 99999;
+      background: #050806;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+      transition: clip-path 1.6s cubic-bezier(0.77,0,0.175,1), opacity 0.5s ease 1.3s;
+      clip-path: inset(0 0 0 0);
+    }
+    #preloader.done {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #pl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pl-ui {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+      text-align: center;
+    }
+    .pl-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: flex; gap: 4px;
+      color: #E1E7E0;
+    }
+    .pl-logo .letter {
+      display: inline-block;
+      transform: translateY(120%) rotateX(90deg);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+    }
+    .pl-logo .letter.show {
+      transform: translateY(0) rotateX(0deg);
+      opacity: 1;
+    }
+    .pl-logo .dot { color: #C9F31D; }
+    .pl-tag {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #C9F31D;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.7s ease 0.8s, transform 0.7s ease 0.8s;
+    }
+    .pl-tag.show { opacity: 1; transform: none; }
+    .pl-progress-wrap {
+      width: 200px; height: 2px;
+      background: rgba(201, 243, 29, 0.2);
+      border-radius: 0px; overflow: hidden;
+      opacity: 0; transition: opacity 0.5s ease 1s;
+    }
+    .pl-progress-wrap.show { opacity: 1; }
+    .pl-progress {
+      height: 100%; width: 0;
+      background: #C9F31D;
+      transition: width 3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .pl-progress.go { width: 100%; }
+    .pl-pct {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: #C9F31D;
+      opacity: 0; transition: opacity 0.5s ease 1.1s;
+    }
+    .pl-pct.show { opacity: 1; }
+    
+    #scroll-bar {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0;
+      background: #C9F31D;
+      z-index: 9997; pointer-events: none;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 10px #C9F31D;
+    }
+    
+    .fx-up {
+      opacity: 0; transform: translateY(70px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fx-up.on { opacity: 1; transform: none; }
+    .fx-left {
+      opacity: 0; transform: translateX(-70px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fx-left.on { opacity: 1; transform: none; }
+    .fx-right {
+      opacity: 0; transform: translateX(70px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fx-right.on { opacity: 1; transform: none; }
+    .fx-zoom {
+      opacity: 0; transform: scale(0.78);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fx-zoom.on { opacity: 1; transform: scale(1); }
+    .fx-pop {
+      opacity: 0; transform: scale(0.88) translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.34,1.56,0.64,1), transform 0.8s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .fx-pop.on { opacity: 1; transform: none; }
+    .fx-clip > .fx-inner {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 1.2s cubic-bezier(0.77,0,0.175,1);
+    }
+    .fx-clip.on > .fx-inner { transform: none; }
+    .fx-stagger > * {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fx-stagger.on > *:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+    .fx-stagger.on > *:nth-child(2){opacity:1;transform:none;transition-delay:0.12s}
+    .fx-stagger.on > *:nth-child(3){opacity:1;transform:none;transition-delay:0.24s}
+    .fx-stagger.on > *:nth-child(4){opacity:1;transform:none;transition-delay:0.36s}
+    .fx-stagger.on > *:nth-child(5){opacity:1;transform:none;transition-delay:0.48s}
+    .fx-stagger.on > *:nth-child(n+6){opacity:1;transform:none;transition-delay:0.6s}
+    
+    .sec-label {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #C9F31D;
+      padding: 0; display: inline-block;
+    }
+    .sec-label::before { content: '{ '; color: #555; margin-right: 5px; }
+    .sec-label::after { content: ' }'; color: #555; margin-left: 5px; }
+
+    
+    .sec-div {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 243, 29, 0.2), transparent);
+    }
+    
+    .skill-track { height: 1px; background: rgba(255,255,255,0.1); overflow:hidden; margin-top: 5px; }
+    .skill-fill {
+      height: 100%; width: 0;
+      background: #C9F31D;
+      transition: width 1.8s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 0 10px #C9F31D;
+    }
+    
+    @keyframes orb-a { from{transform:rotate(0deg) translateX(90px) rotate(0deg)} to{transform:rotate(360deg) translateX(90px) rotate(-360deg)} }
+    @keyframes orb-b { from{transform:rotate(120deg) translateX(130px) rotate(-120deg)} to{transform:rotate(480deg) translateX(130px) rotate(-480deg)} }
+    @keyframes orb-c { from{transform:rotate(240deg) translateX(165px) rotate(-240deg)} to{transform:rotate(600deg) translateX(165px) rotate(-600deg)} }
+    .orb-a { animation: orb-a 4s linear infinite; }
+    .orb-b { animation: orb-b 7s linear infinite; }
+    .orb-c { animation: orb-c 11s linear infinite; }
+    
+    .card-lift { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), background 0.3s ease, border-color 0.3s ease; }
+    .card-lift:hover { 
+        transform: translateY(-4px); 
+        background: rgba(201, 243, 29, 0.05) !important;
+        border-color: #C9F31D !important;
+    }
+    
+    .tl-node {
+      width: 12px; height: 12px; border-radius: 0;
+      background: #050806; border: 1px solid #C9F31D; flex-shrink: 0; margin-top: 5px;
+      box-shadow: 0 0 10px rgba(201, 243, 29, 0.2);
+    }
+    .tl-line {
+      width: 1px; flex: 1; margin-top: 8px;
+      background: linear-gradient(to bottom, #C9F31D, transparent);
+      opacity: 0.3;
+    }
+    
+    .glow { text-shadow: 0 0 20px rgba(201, 243, 29, 0.4); }
+    
+    .india-bar {
+      height: 2px;
+      background: #C9F31D;
+    }
+    
+    @keyframes fbadge { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-14px) rotate(2deg)} }
+    .fbadge { animation: fbadge 6s ease-in-out infinite; }
+    
+    .nav-glass { backdrop-filter: blur(10px); background: rgba(5, 8, 6, 0.85) !important; border-bottom: 1px solid rgba(201, 243, 29, 0.1); }
+    
+    @keyframes ring-pulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1} 50%{transform:translate(-50%,-50%) scale(1.1);opacity:0.8} }
+    #cursor-ring {
+      position:fixed; top:0; left:0; width:40px; height:40px;
+      border:1px solid #C9F31D; border-radius:50%;
+      pointer-events:none; z-index:9998;
+      transition: left 0.1s ease, top 0.1s ease;
+      mix-blend-mode: exclusion;
+    }
+
+    
+    .brace-wrapper::before { content: '{ '; color: #C9F31D; font-family: 'Space Grotesk', monospace; margin-right: 0.2em; font-weight: 300; }
+    .brace-wrapper::after { content: ' }'; color: #C9F31D; font-family: 'Space Grotesk', monospace; margin-left: 0.2em; font-weight: 300; }
+    
+    .nav-link-deco { position: relative; }
+    .nav-link-deco::before { content: '{'; opacity: 0; margin-right: 4px; color: #C9F31D; transition: opacity 0.3s; }
+    .nav-link-deco::after { content: '}'; opacity: 0; margin-left: 4px; color: #C9F31D; transition: opacity 0.3s; }
+    .group:hover .nav-link-deco::before, .group:hover .nav-link-deco::after { opacity: 1; }
+    
+    .btn-primary {
+        background: #C9F31D;
+        color: #050806;
+        border-radius: 99px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+        background: #D4FF00;
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(201, 243, 29, 0.4);
+    }
+    
+    .card-outline {
+        border: 1px solid rgba(201, 243, 29, 0.3);
+        background: rgba(11, 18, 14, 0.4);
+    }
+    
+    .grid-bg {
+        background-size: 50px 50px;
+        background-image:
+          linear-gradient(to right, rgba(201, 243, 29, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(201, 243, 29, 0.05) 1px, transparent 1px);
+    }
+    </style>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="6"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="7">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="8">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Outfit:wght@200;400;700;900&amp;display=swap" rel="stylesheet" vid="9">
+    
+    <script vid="10">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'], 
+                        mono: ['Space Grotesk', 'monospace'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0B120E', 
+                        void: '#050806', 
+                        card: '#0f1612',
+                        light: '#E1E7E0',
+                        accent: '#C9F31D', 
+                        accentLight: '#D4FF00',
+                        accentCyan: '#C9F31D', 
+                        glass: 'rgba(201, 243, 29, 0.02)',
+                        glassBorder: 'rgba(201, 243, 29, 0.15)',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 30s linear infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                        'marquee': 'marquee 40s linear infinite',
+                        'marquee-reverse': 'marquee-reverse 40s linear infinite',
+                        'grain': 'grain 8s steps(10) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.3', transform: 'scale(1.05)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'marquee-reverse': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        },
+                        grain: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '10%': { transform: 'translate(-5%, -10%)' },
+                            '20%': { transform: 'translate(-15%, 5%)' },
+                            '30%': { transform: 'translate(7%, -25%)' },
+                            '40%': { transform: 'translate(-5%, 25%)' },
+                            '50%': { transform: 'translate(-15%, 10%)' },
+                            '60%': { transform: 'translate(15%, 0%)' },
+                            '70%': { transform: 'translate(0%, 15%)' },
+                            '80%': { transform: 'translate(3%, 35%)' },
+                            '90%': { transform: 'translate(-10%, 10%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style vid="11">
+        :root {
+            --cursor-size: 8px;
+            --cursor-follower-size: 40px;
+        }
+        
+        body {
+            background-color: #050806;
+            color: #E1E7E0;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050806;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a2e20;
+            border-radius: 0px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C9F31D;
+        }
+
+        
+        #cursor, #cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        
+        #cursor {
+            width: var(--cursor-size);
+            height: var(--cursor-size);
+            background: #C9F31D;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        #cursor-follower {
+            width: var(--cursor-follower-size);
+            height: var(--cursor-follower-size);
+            border: 1px solid rgba(201, 243, 29, 0.4);
+            transition: transform 0.15s ease-out;
+        }
+
+        
+        body.hover-magnet #cursor {
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+        body.hover-magnet #cursor-follower {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: rgba(201, 243, 29, 0.1);
+            border-color: transparent;
+        }
+
+        
+        .noise-overlay {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            width: 200%;
+            height: 200vh;
+            background: transparent url('https://assets.codepen.io/13471/noise.png') repeat 0 0;
+            background-repeat: repeat;
+            animation: grain 8s steps(10) infinite;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9000;
+        }
+
+        
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        
+        .translate-z-20 { transform: translateZ(20px); }
+        .translate-z-40 { transform: translateZ(40px); }
+        .translate-z-60 { transform: translateZ(60px); }
+
+        
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            color: transparent;
+        }
+        
+        .text-stroke-hover:hover {
+            -webkit-text-stroke: 1px #C9F31D;
+            color: rgba(201, 243, 29, 0.1);
+        }
+
+        .clip-text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+        }
+
+        
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .line-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .line-reveal.active {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        
+        .magnet-btn {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050806;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #C9F31D;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #fff;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(20px, 9999px, 15px, 0); }
+            20% { clip: rect(60px, 9999px, 75px, 0); }
+            40% { clip: rect(10px, 9999px, 35px, 0); }
+            60% { clip: rect(80px, 9999px, 50px, 0); }
+            80% { clip: rect(30px, 9999px, 10px, 0); }
+            100% { clip: rect(70px, 9999px, 90px, 0); }
+        }
+        
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(10px, 9999px, 80px, 0); }
+            20% { clip: rect(75px, 9999px, 10px, 0); }
+            40% { clip: rect(30px, 9999px, 50px, 0); }
+            60% { clip: rect(15px, 9999px, 60px, 0); }
+            80% { clip: rect(90px, 9999px, 20px, 0); }
+            100% { clip: rect(10px, 9999px, 40px, 0); }
+        }
+
+        
+        .turbulence-img {
+            filter: url(#turbulence);
+        }
+        
+        
+        .wireframe-globe {
+            background-image: 
+                radial-gradient(circle at center, transparent 0%, #050806 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(201, 243, 29, 0.1) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(201, 243, 29, 0.1) 50px);
+            background-size: 100% 100%, 100px 100px, 100px 100px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 243, 29, 0.2);
+            box-shadow: 0 0 30px rgba(201, 243, 29, 0.05) inset;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-black bg-void" vid="12">
+
+    
+    
+    <div id="scroll-bar" vid="13"></div>
+
+    
+    <div id="cursor-ring" vid="14"></div>
+
+    
+    <div id="preloader" vid="15">
+      <canvas id="pl-canvas" vid="16"></canvas>
+      <div class="pl-ui" vid="17">
+        <div class="pl-logo" vid="18">
+          <span class="letter" style="transition-delay:0s" vid="19">A</span>
+          <span class="letter" style="transition-delay:0.08s" vid="20">R</span>
+          <span class="letter" style="transition-delay:0.16s" vid="21">T</span>
+          <span class="letter" style="transition-delay:0.24s" vid="22">H</span>
+          <span class="letter dot" style="transition-delay:0.32s" vid="23">.</span>
+        </div>
+        <div class="pl-tag" vid="24">{ Creative Web Developer }</div>
+        <div class="pl-progress-wrap" vid="25">
+          <div class="pl-progress" vid="26"></div>
+        </div>
+        <div class="pl-pct" vid="27">0%</div>
+      </div>
+    </div>
+
+    
+    <div class="noise-overlay" vid="28"></div>
+
+    
+    <div id="cursor" vid="29"></div>
+    <div id="cursor-follower" vid="30"></div>
+
+    
+    <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-20" vid="31"></canvas>
+    
+    <canvas id="ascii-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.3;" vid="32"></canvas>
+
+    
+    <nav class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-normal transition-all duration-300" vid="33">
+        <a href="#" class="font-mono font-bold text-2xl tracking-tighter hover-magnet flex items-center gap-1 group" data-magnet="20" vid="34">
+            <span class="text-accent opacity-0 group-hover:opacity-100 transition-opacity -translate-x-2 group-hover:translate-x-0 duration-300" vid="35">{</span>
+            ARTH
+            <span class="text-accent opacity-0 group-hover:opacity-100 transition-opacity translate-x-2 group-hover:translate-x-0 duration-300" vid="36">}</span>
+        </a>
+        
+        <div class="hidden md:flex gap-12" vid="37">
+            <a href="#about" class="font-mono text-sm uppercase tracking-widest text-white/70 hover:text-accent transition-colors relative group nav-link-deco" vid="38">
+                About
+            </a>
+            <a href="#work" class="font-mono text-sm uppercase tracking-widest text-white/70 hover:text-accent transition-colors relative group nav-link-deco" vid="39">
+                Work
+            </a>
+            <a href="#contact" class="font-mono text-sm uppercase tracking-widest text-white/70 hover:text-accent transition-colors relative group nav-link-deco" vid="40">
+                Contact
+            </a>
+        </div>
+
+        <a href="#contact" class="hidden md:block px-8 py-3 bg-accent text-black font-bold rounded-full font-mono text-xs uppercase hover:bg-white transition-all duration-300 hover-magnet shadow-[0_0_15px_rgba(201,243,29,0.3)]" vid="41">
+            Let's Talk
+        </a>
+    </nav>
+
+    
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden perspective-1000 grid-bg" style="isolation:isolate" vid="42">
+        
+        <div class="absolute inset-0 z-0 flex items-center justify-center opacity-40 pointer-events-none" vid="43">
+            <div class="w-[60vw] h-[60vw] bg-accent/5 rounded-full blur-[150px] animate-pulse-glow" vid="44"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative text-center" style="z-index:10;" id="hero-content" vid="45">
+            <p class="font-mono text-accent text-sm tracking-[0.4em] mb-6 reveal-up" vid="46">{ PORTFOLIO 2026 }</p>
+            
+            <h1 class="font-sans font-black text-[15vw] leading-[0.8] tracking-tight preserve-3d hover-tilt" id="hero-title" vid="47">
+                <span class="block reveal-up" style="transition-delay: 0.1s" vid="48">ARTH</span>
+                <span class="block text-stroke text-[15.2vw] opacity-30 absolute top-0 left-0 w-full reveal-up translate-z-20 pointer-events-none" style="transition-delay: 0.2s" vid="49">ARTH</span>
+            </h1>
+
+            <div class="mt-12 flex flex-col items-center gap-6 reveal-up" style="transition-delay: 0.4s" vid="50">
+                <div class="flex flex-col items-center gap-2 mb-4" vid="51">
+                    <span class="text-accent text-xl animate-bounce" vid="52">&#8595;</span>
+                    <span class="text-accent text-xl animate-bounce" style="animation-delay: 0.1s" vid="53">&#8595;</span>
+                    <span class="text-accent text-xl animate-bounce" style="animation-delay: 0.2s" vid="54">&#8595;</span>
+                </div>
+                
+                <div class="font-mono text-xl md:text-2xl text-white/90 glitch-wrapper border border-white/10 bg-white/5 px-6 py-2 rounded-full backdrop-blur-sm" vid="55">
+                    <span class="glitch-text text-accent" data-text="Creative Web Developer" vid="56">Creative Web Developer</span>
+                </div>
+                <div class="flex gap-6 text-xs font-mono text-white/50 uppercase tracking-widest mt-4" vid="57">
+                    <span vid="58" class="flex items-center gap-2"><div class="w-1 h-1 bg-accent rounded-full" vid="59"></div>AI-Vibe Coder</span>
+                    <span vid="60" class="flex items-center gap-2"><div class="w-1 h-1 bg-accent rounded-full" vid="61"></div>Curious Freelancer</span>
+                    <span vid="62" class="flex items-center gap-2"><div class="w-1 h-1 bg-accent rounded-full" vid="63"></div>Indian Developer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+    <section id="about" class="relative py-40 md:py-56 px-6 md:px-16 bg-dark z-10 overflow-hidden border-t border-white/5" vid="64">
+      
+      <div class="absolute -top-48 -left-48 w-[700px] h-[700px] bg-accent/5 rounded-full blur-[180px] pointer-events-none" vid="65"></div>
+      
+        <div class="max-w-7xl mx-auto" vid="66">
+          
+          <div class="fx-up mb-20" vid="67">
+            <span class="sec-label" vid="68">About Me</span>
+          </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16" vid="69">
+                
+                
+                <div class="lg:col-span-8" vid="70">
+                    <h2 class="font-sans text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-12 tracking-tight" vid="71">
+                        <div class="fx-clip" vid="72"><span class="fx-inner block" vid="73">I'm a 17-year-old</span></div>
+                        <div class="fx-clip" style="transition-delay:0.15s" vid="74"><span class="fx-inner block text-white/40" vid="75">developer from India</span></div>
+                        <div class="fx-clip" style="transition-delay:0.3s" vid="76"><span class="fx-inner block" vid="77">with an insatiable</span></div>
+                        <div class="fx-clip" style="transition-delay:0.45s" vid="78"><span class="fx-inner block text-accent underline decoration-2 underline-offset-8" vid="79">curiosity for tech.</span></div>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 font-light text-lg text-white/70 leading-relaxed fx-stagger font-mono" vid="80">
+                        <p vid="81">From crafting web applications to building Minecraft server ecosystems, I explore the intersection of code, creativity, and community. My journey spans web development, AI exploration, and gaming platforms.</p>
+                        <p vid="82">Always learning, always building, always pushing boundaries. I don't just write code; I architect digital experiences that leave a lasting impact.</p>
+                    </div>
+                    <div class="india-bar w-28 mt-14 fx-up" style="transition-delay:0.3s" vid="83"></div>
+                    <p class="font-mono text-xs text-white/30 uppercase tracking-[0.3em] mt-3 fx-up" style="transition-delay:0.4s" vid="84">Made with
+                    <span class="text-accent" style="margin:0 3px" vid="85">&#9829;</span>
+                    in India</p>
+                </div>
+
+                
+                <div class="lg:col-span-4 flex flex-col justify-start gap-10 lg:pt-2" vid="86">
+                    <div class="group border-b border-white/10 pb-8 fx-zoom hover:border-accent transition-colors duration-500" style="transition-delay:0.1s" vid="87">
+                        <div class="font-sans text-6xl font-bold mb-2 group-hover:text-accent transition-colors duration-500" vid="88">3+</div>
+                        <div class="font-mono text-xs uppercase tracking-widest text-white/50" vid="89">{ Years Coding }</div>
+                    </div>
+                    <div class="group border-b border-white/10 pb-8 fx-zoom hover:border-accent transition-colors duration-500" style="transition-delay:0.22s" vid="90">
+                        <div class="font-sans text-6xl font-bold mb-2 group-hover:text-accent transition-colors duration-500" vid="91">5+</div>
+                        <div class="font-mono text-xs uppercase tracking-widest text-white/50" vid="92">{ Projects Built }</div>
+                    </div>
+                    <div class="group border-b border-white/10 pb-8 fx-zoom hover:border-accent transition-colors duration-500" style="transition-delay:0.34s" vid="93">
+                    <div class="font-sans text-6xl font-bold mb-2 group-hover:text-accent transition-colors duration-500" vid="94">&#8734;</div>
+                        <div class="font-mono text-xs uppercase tracking-widest text-white/50" vid="95">{ Curiosity Level }</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="sec-div" vid="96"></div>
+    <section style="background:#080c09" class="relative py-44 px-6 md:px-16 overflow-hidden" vid="97">
+      <div class="max-w-7xl mx-auto" vid="98">
+        <div class="fx-up mb-6" vid="99"><span class="sec-label" vid="100">Services</span></div>
+        <div class="fx-up mb-20 flex justify-between items-end" style="transition-delay:0.1s" vid="101">
+          <h2 class="font-sans text-5xl md:text-7xl font-bold leading-tight" vid="102">What I <span style="color:rgba(255,255,255,0.2);" vid="103">bring</span><br vid="104">to the table.</h2>
+                    <div class="hidden md:block text-accent text-4xl" vid="105">&#8595;&#8595;&#8595;</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" vid="106">
+          
+          <div class="fx-pop group relative p-10 bg-card rounded-xl hover:bg-[#0f1912] transition-colors duration-500 card-outline card-lift" vid="107">
+            <div class="mb-8" vid="108">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="109"><polyline points="16 18 22 12 16 6" vid="110"></polyline><polyline points="8 6 2 12 8 18" vid="111"></polyline></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3" vid="112">Frontend Engineering</div>
+            <div class="font-mono text-xs text-white/40 leading-relaxed" vid="113">React, Next.js &amp; TypeScript apps with pixel-perfect UI and cinematic motion design.</div>
+            <div class="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" vid="114">
+                    <span class="text-accent text-2xl" vid="115">&#8594;</span>
+            </div>
+          </div>
+          
+          <div class="fx-pop group relative p-10 bg-accent rounded-xl transition-colors duration-500 card-lift" style="transition-delay:0.1s;" vid="116">
+            <div class="mb-8" vid="117">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="118"><rect x="2" y="3" width="20" height="14" rx="2" vid="119"></rect><path d="M8 21h8M12 17v4" vid="120"></path><path d="M7 8l3 3-3 3M13 14h4" vid="121"></path></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3 text-black" vid="122">Backend &amp; APIs</div>
+            <div class="font-mono text-xs text-black/60 leading-relaxed" vid="123">Node.js servers, REST APIs, database architecture and scalable cloud deployments.</div>
+             <div class="absolute bottom-8 right-8" vid="124">
+                    <span class="text-black text-2xl" vid="125">&#8594;</span>
+            </div>
+          </div>
+          
+          <div class="fx-pop group relative p-10 bg-card rounded-xl hover:bg-[#0f1912] transition-colors duration-500 card-outline card-lift" style="transition-delay:0.2s;" vid="126">
+            <div class="mb-8" vid="127">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="128"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" vid="129"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96" vid="130"></polyline><line x1="12" y1="22.08" x2="12" y2="12" vid="131"></line></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3" vid="132">Discord Ecosystems</div>
+                    <div class="font-mono text-xs text-white/40 leading-relaxed" vid="133">Full bot suites &mdash; economy, moderation, music, levelling systems and community automation.</div>
+            <div class="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" vid="134">
+                    <span class="text-accent text-2xl" vid="135">&#8594;</span>
+            </div>
+          </div>
+          
+          <div class="fx-pop group relative p-10 bg-card rounded-xl hover:bg-[#0f1912] transition-colors duration-500 card-outline card-lift" style="transition-delay:0.05s;" vid="136">
+            <div class="mb-8" vid="137">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="138"><path d="M2 20h20M4 20V10l8-8 8 8v10" vid="139"></path><path d="M10 20v-6h4v6" vid="140"></path></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3" vid="141">Minecraft Platforms</div>
+            <div class="font-mono text-xs text-white/40 leading-relaxed" vid="142">Custom game modes, plugin configs, anti-cheat, web panels and full server infrastructure.</div>
+            <div class="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" vid="143">
+                    <span class="text-accent text-2xl" vid="144">&#8594;</span>
+            </div>
+          </div>
+          
+          <div class="fx-pop group relative p-10 bg-card rounded-xl hover:bg-[#0f1912] transition-colors duration-500 card-outline card-lift" style="transition-delay:0.15s;" vid="145">
+            <div class="mb-8" vid="146">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="147"><circle cx="12" cy="12" r="3" vid="148"></circle><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" vid="149"></path></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3" vid="150">AI Integration</div>
+            <div class="font-mono text-xs text-white/40 leading-relaxed" vid="151">Embedding LLMs, building AI-powered tools and automating workflows with Python &amp; APIs.</div>
+            <div class="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" vid="152">
+                    <span class="text-accent text-2xl" vid="153">&#8594;</span>
+            </div>
+          </div>
+          
+          <div class="fx-pop group relative p-10 bg-card rounded-xl hover:bg-[#0f1912] transition-colors duration-500 card-outline card-lift" style="transition-delay:0.25s;" vid="154">
+            <div class="mb-8" vid="155">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vid="156"><rect x="3" y="3" width="18" height="18" rx="2" vid="157"></rect><path d="M3 9h18M9 21V9" vid="158"></path></svg>
+            </div>
+            <div class="font-sans font-bold text-xl mb-3" vid="159">UI / UX Design</div>
+            <div class="font-mono text-xs text-white/40 leading-relaxed" vid="160">Cinematic layouts, motion systems, component libraries and award-worthy digital experiences.</div>
+            <div class="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300" vid="161">
+                    <span class="text-accent text-2xl" vid="162">&#8594;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="sec-div" vid="163"></div>
+    <section style="background:#050806" class="relative py-44 px-6 md:px-16 overflow-hidden" vid="164">
+      <div class="max-w-7xl mx-auto" vid="165">
+        <div class="fx-up mb-20" vid="166"><span class="sec-label" vid="167">My Story</span></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-28 items-center" vid="168">
+          
+          <div class="fx-left" vid="169">
+            <div style="position:relative;width:340px;height:340px;margin:auto;" vid="170">
+               <div class="wireframe-globe w-full h-full animate-spin-slow" vid="171"></div>
+              
+              
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" vid="172">
+                <div style="background:rgba(5, 8, 6, 0.9);border:1px solid #C9F31D;border-radius:12px;padding:30px 40px;text-align:center;" vid="173">
+                  <div style="font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:900;color: #fff; line-height:1;" vid="174">ARTH</div>
+                  <div style="font-family:'Space Grotesk',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:#C9F31D;margin-top:8px;" vid="175">{ aka Narco }</div>
+                </div>
+              </div>
+              
+              <div class="fbadge" style="position:absolute;top:-10px;right:-20px;background:#C9F31D;color:#000;border-radius:99px;padding:8px 16px;font-family:'Space Grotesk',monospace;font-size:0.75rem;letter-spacing:0.05em;font-weight:bold;" vid="176">
+                IND
+              </div>
+            </div>
+          </div>
+          
+          <div class="fx-right" vid="177">
+            <h2 class="font-sans text-4xl md:text-5xl font-bold mb-14 leading-tight brace-wrapper" vid="178">The journey</h2>
+            <div class="flex flex-col gap-10" vid="179">
+              <div class="flex gap-6" vid="180">
+                <div class="flex flex-col items-center" vid="181"><div class="tl-node" vid="182"></div><div class="tl-line" vid="183"></div></div>
+                <div style="padding-bottom:32px" vid="184">
+                  <div class="font-mono text-xs text-accent uppercase tracking-widest mb-2" vid="185">2023 &mdash; First Systems</div>
+                  <div class="font-sans text-xl font-bold mb-2 text-white" vid="186">Discord &amp; Automation</div>
+                  <div class="text-sm text-white/50 font-mono" vid="187">Started coding while building and managing Discord servers. Created moderation bots, automation systems, and custom commands while learning JavaScript, APIs, and how real online communities operate.</div>
+                </div>
+              </div>
+              <div class="flex gap-6" vid="188">
+                <div class="flex flex-col items-center" vid="189"><div class="tl-node" vid="190"></div><div class="tl-line" vid="191"></div></div>
+                <div style="padding-bottom:32px" vid="192">
+                  <div class="font-mono text-xs text-accent uppercase tracking-widest mb-2" vid="193">2024 &mdash; Real Infrastructure</div>
+                  <div class="font-sans text-xl font-bold mb-2 text-white" vid="194">Minecraft &amp; Web Foundations</div>
+                  <div class="text-sm text-white/50 font-mono" vid="195">Built Minecraft server ecosystems with Discord integrations, configuration systems, and early web platforms. That later turned into a stronger focus on full-stack applications and deployment.</div>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="flex flex-col items-center"><div class="tl-node" style="background:#7C3AED"></div><div class="tl-line"></div></div>
+                <div style="padding-bottom:32px">
+                  <div class="font-mono text-xs text-accent uppercase tracking-widest mb-2">2025 &mdash; AI &amp; SaaS Build</div>
+                  <div class="font-sans text-xl font-bold mb-2 text-white">Project Management Platform</div>
+                  <div class="text-sm text-white/50 font-mono">Moved into building a SaaS-style project management product with modern AI workflows, backend systems, authentication, and a more structured architecture.</div>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="flex flex-col items-center"><div class="tl-node" style="background:#C9F31D"></div></div>
+                <div>
+                  <div class="font-mono text-xs text-accent uppercase tracking-widest mb-2">2026 &mdash; Discipline &amp; Dual Focus</div>
+                  <div class="font-sans text-xl font-bold mb-2 text-white">NEET Preparation</div>
+                  <div class="text-sm text-white/50 font-mono">Balancing NEET preparation with continued product development, long-term technical growth, and sharper execution habits.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="sec-div" vid="203"></div>
+    <section style="background:#080c09" class="relative py-44 px-6 md:px-16 overflow-hidden" vid="204">
+      <div class="max-w-5xl mx-auto text-center" vid="205">
+        <div class="fx-up mb-12" vid="206"><span class="sec-label" vid="207">Philosophy</span></div>
+        <div class="fx-up" style="transition-delay:0.1s" vid="208">
+          <blockquote style="font-family:'Inter',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:800;line-height:1.2;letter-spacing:-0.02em;" vid="209">
+            <span style="color:rgba(255,255,255,0.2);" vid="210">&ldquo;</span>I don't wait until I'm ready.
+            <span class="text-accent" vid="211"> I learn by shipping.</span>
+            Every project is a classroom,
+            <span style="color:rgba(255,255,255,0.4);" vid="212"> every bug is a lesson.</span><span style="color:rgba(255,255,255,0.2);" vid="213">&rdquo;</span>
+          </blockquote>
+        </div>
+        <div class="fx-up mt-12" style="transition-delay:0.25s" vid="214">
+          <div style="display:inline-flex;align-items:center;gap:12px;font-family:'Space Grotesk',monospace;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);" vid="215">
+            <span class="text-accent" vid="216">&mdash;&mdash;&mdash;</span>
+            Arth &mdash; 17 years old, India
+            <span class="text-accent" vid="217">&mdash;&mdash;&mdash;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="sec-div" vid="218"></div>
+    <section style="background:#050806" class="relative py-44 px-6 md:px-16 overflow-hidden" vid="219">
+      <div class="max-w-7xl mx-auto" vid="220">
+        <div class="fx-up mb-20" vid="221"><span class="sec-label" vid="222">Skills &amp; Mastery</span></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-24" vid="223">
+          
+          <div vid="224">
+            <h3 class="font-sans text-3xl md:text-4xl font-bold mb-14 fx-up" vid="225">Technical<br vid="226"><span style="color:rgba(255,255,255,0.2);" vid="227">Proficiency</span></h3>
+            <div class="flex flex-col gap-9 fx-stagger" vid="228">
+              <div vid="229">
+                <div style="display:flex;justify-content:space-between;margin-bottom:9px;" vid="230">
+                  <span class="font-mono text-xs uppercase tracking-widest text-white/70" vid="231">HTML / CSS / Tailwind</span>
+                  <span class="font-mono text-xs text-accent" vid="232">92%</span>
+                </div>
+                <div class="skill-track" vid="233"><div class="skill-fill" data-w="92%" vid="234"></div></div>
+              </div>
+              <div vid="235">
+                <div style="display:flex;justify-content:space-between;margin-bottom:9px;" vid="236">
+                  <span class="font-mono text-xs uppercase tracking-widest text-white/70" vid="237">JavaScript / TypeScript</span>
+                  <span class="font-mono text-xs text-accent" vid="238">83%</span>
+                </div>
+                <div class="skill-track" vid="239"><div class="skill-fill" data-w="83%" vid="240"></div></div>
+              </div>
+              <div vid="241">
+                <div style="display:flex;justify-content:space-between;margin-bottom:9px;" vid="242">
+                  <span class="font-mono text-xs uppercase tracking-widest text-white/70" vid="243">React / Next.js</span>
+                  <span class="font-mono text-xs text-accent" vid="244">76%</span>
+                </div>
+                <div class="skill-track" vid="245"><div class="skill-fill" data-w="76%" vid="246"></div></div>
+              </div>
+              <div vid="247">
+                <div style="display:flex;justify-content:space-between;margin-bottom:9px;" vid="248">
+                  <span class="font-mono text-xs uppercase tracking-widest text-white/70" vid="249">Node.js / Discord.js</span>
+                  <span class="font-mono text-xs text-accent" vid="250">79%</span>
+                </div>
+                <div class="skill-track" vid="251"><div class="skill-fill" data-w="79%" vid="252"></div></div>
+              </div>
+              <div vid="253">
+                <div style="display:flex;justify-content:space-between;margin-bottom:9px;" vid="254">
+                  <span class="font-mono text-xs uppercase tracking-widest text-white/70" vid="255">Python / AI Tools</span>
+                  <span class="font-mono text-xs text-accent" vid="256">66%</span>
+                </div>
+                <div class="skill-track" vid="257"><div class="skill-fill" data-w="66%" vid="258"></div></div>
+              </div>
+            </div>
+          </div>
+          
+          <div vid="259">
+            <h3 class="font-sans text-3xl md:text-4xl font-bold mb-14 fx-up" vid="260">What I<br vid="261"><span style="color:rgba(255,255,255,0.2);" vid="262">Actually Build</span></h3>
+            <div class="grid grid-cols-2 gap-5 fx-stagger" vid="263">
+              <div class="card-lift bg-card border border-white/5 rounded-xl p-6" vid="264">
+                <div style="margin-bottom:14px;" vid="265"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="266"><circle cx="12" cy="12" r="10" vid="267"></circle><path d="M2 12h20M12 2c-2.5 2.5-4 6-4 10s1.5 7.5 4 10M12 2c2.5 2.5 4 6 4 10s-1.5 7.5-4 10" vid="268"></path></svg></div>
+                <div class="font-sans font-bold text-base mb-2" vid="269">Web Apps</div>
+                <div class="font-mono text-xs text-white/40" vid="270">Full-stack with React, Next.js &amp; Node</div>
+              </div>
+              <div class="card-lift bg-card border border-white/5 rounded-xl p-6" vid="271">
+                <div style="margin-bottom:14px;" vid="272"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="273"><rect x="3" y="8" width="18" height="12" rx="3" vid="274"></rect><path d="M9 8V6a3 3 0 016 0v2" vid="275"></path><circle cx="9" cy="14" r="1.5" fill="#C9F31D" vid="276"></circle><circle cx="15" cy="14" r="1.5" fill="#C9F31D" vid="277"></circle><path d="M7 21v-1M17 21v-1" vid="278"></path></svg></div>
+                <div class="font-sans font-bold text-base mb-2" vid="279">AI &amp; Bots</div>
+                <div class="font-mono text-xs text-white/40" vid="280">Discord bots, AI integrations, automation</div>
+              </div>
+              <div class="card-lift bg-card border border-white/5 rounded-xl p-6" vid="281">
+                <div style="margin-bottom:14px;" vid="282"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="283"><rect x="2" y="6" width="20" height="12" rx="4" vid="284"></rect><path d="M6 12h4M8 10v4M15 11h2M15 13h2" vid="285"></path></svg></div>
+                <div class="font-sans font-bold text-base mb-2" vid="286">Gaming</div>
+                <div class="font-mono text-xs text-white/40" vid="287">Minecraft servers, plugins &amp; ecosystems</div>
+              </div>
+              <div class="card-lift bg-card border border-white/5 rounded-xl p-6" vid="288">
+                <div style="margin-bottom:14px;" vid="289"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9F31D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="290"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z" vid="291"></path></svg></div>
+                <div class="font-sans font-bold text-base mb-2" vid="292">Design</div>
+                <div class="font-mono text-xs text-white/40" vid="293">Cinematic UI with motion &amp; depth</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="sec-div" vid="294"></div>
+
+    
+    <section style="background:#080c09" class="relative py-32 px-6 md:px-16 overflow-hidden" vid="295">
+      <div class="max-w-7xl mx-auto" vid="296">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-12" vid="297">
+          <div class="fx-left" vid="298">
+            <div class="mb-6" vid="299"><span class="sec-label" vid="300">Status</span></div>
+            <h2 class="font-sans text-4xl md:text-5xl font-bold leading-tight" vid="301">Currently<br vid="302"><span style="color:rgba(255,255,255,0.2);" vid="303">Building.</span></h2>
+          </div>
+          <div class="fx-right flex flex-col gap-5" style="flex:1;max-width:520px;" vid="304">
+            
+            <div style="display:flex;align-items:center;gap:16px;padding:20px 24px;background:rgba(201, 243, 29, 0.03);border:1px solid rgba(201, 243, 29, 0.1);border-radius:14px;" vid="305">
+              <div style="width:8px;height:8px;border-radius:0;background:#C9F31D;box-shadow:0 0 12px #C9F31D;flex-shrink:0;animation:pulse 2s ease-in-out infinite;" vid="306"></div>
+              <div vid="307">
+                <div class="font-sans font-bold text-base mb-1" vid="308">Parental App</div>
+              <div class="font-mono text-xs text-white/40" vid="309">React Native &bull; In active development</div>
+              </div>
+              <div class="ml-auto font-mono text-[10px] uppercase tracking-widest text-accent border border-accent/20 px-2 py-1" vid="310">Live</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;padding:20px 24px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;" vid="311">
+              <div style="width:8px;height:8px;border-radius:0;background:rgba(255,255,255,0.2);flex-shrink:0;" vid="312"></div>
+              <div vid="313">
+                <div class="font-sans font-bold text-base mb-1" vid="314">School Management System</div>
+              <div class="font-mono text-xs text-white/40" vid="315">Full-stack &bull; Finalizing dashboards</div>
+              </div>
+              <div class="ml-auto font-mono text-[10px] uppercase tracking-widest text-white/30 border border-white/10 px-2 py-1" vid="316">WIP</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;padding:20px 24px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;" vid="317">
+               <div style="width:8px;height:8px;border-radius:0;background:rgba(255,255,255,0.2);flex-shrink:0;" vid="318"></div>
+              <div vid="319">
+                <div class="font-sans font-bold text-base mb-1" vid="320">Minecraft Server Manager</div>
+              <div class="font-mono text-xs text-white/40" vid="321">Web panel &bull; One-click deployment</div>
+              </div>
+              <div class="ml-auto font-mono text-[10px] uppercase tracking-widest text-white/30 border border-white/10 px-2 py-1" vid="322">Beta</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-div" vid="323"></div>
+    <section class="py-24 bg-void border-y border-white/5 relative overflow-hidden" vid="324">
+        
+        <div class="flex whitespace-nowrap mb-8 animate-marquee hover:[animation-play-state:paused]" vid="325">
+            <div class="flex gap-16 items-center px-8" vid="326">
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="327">React</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="328">TypeScript</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="329">Next.js</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="330">Tailwind</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="331">Node.js</span>
+            </div>
+            <div class="flex gap-16 items-center px-8" vid="332">
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="333">React</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="334">TypeScript</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="335">Next.js</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="336">Tailwind</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-accent transition-all duration-300" vid="337">Node.js</span>
+            </div>
+        </div>
+
+        
+        <div class="flex whitespace-nowrap animate-marquee-reverse hover:[animation-play-state:paused]" vid="338">
+            <div class="flex gap-16 items-center px-8" vid="339">
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="340">Python</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="341">JavaScript</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="342">HTML/CSS</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="343">Discord.js</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="344">Git</span>
+            </div>
+            <div class="flex gap-16 items-center px-8" vid="345">
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="346">Python</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="347">JavaScript</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="348">HTML/CSS</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="349">Discord.js</span>
+                <span class="text-4xl md:text-8xl font-sans font-bold text-white/5 hover:text-white hover:text-stroke transition-all duration-300" vid="350">Git</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="work" class="relative py-44 bg-dark" vid="351">
+        <div class="max-w-7xl mx-auto px-6 md:px-12" vid="352">
+            
+            <div class="flex flex-col md:flex-row justify-between items-end mb-32 fx-up" vid="353">
+                <h2 class="font-sans text-6xl md:text-9xl font-bold uppercase tracking-tighter" vid="354">
+                    Selected<br vid="355">
+                    <span class="text-accent" vid="356">Works</span>
+                </h2>
+                <div class="font-mono text-sm uppercase tracking-widest text-accent mb-4" vid="357">
+                { 2023 &mdash; 2026 }
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-32" vid="358">
+                
+                
+                <article class="group relative grid grid-cols-1 md:grid-cols-2 gap-12 items-center fx-up" vid="359">
+                    <div class="order-2 md:order-1 space-y-8" vid="360">
+                        <div class="flex items-center gap-4" vid="361">
+                            <span class="font-mono text-accent" vid="362">01</span>
+                            <div class="h-[1px] w-12 bg-accent/40" vid="363"></div>
+                            <span class="font-mono text-xs uppercase tracking-widest border border-accent/30 px-3 py-1 text-accent flex items-center gap-2" vid="364">
+                              In Development
+                            </span>
+                        </div>
+                        <h3 class="font-sans text-4xl md:text-6xl font-bold group-hover:text-accent transition-colors duration-500" vid="365">Parental App</h3>
+                        <p class="text-white/60 text-lg font-light max-w-md font-mono" vid="366">
+                            A comprehensive parental control and monitoring application for child safety with real-time tracking and smart alerts.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-xs text-white/40 uppercase" vid="367">
+                        <span vid="368">React Native</span> &bull; <span vid="369">Firebase</span> &bull; <span vid="370">Node.js</span>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 perspective-1000" vid="371">
+                        <div class="relative h-[400px] w-full bg-card border border-white/5 group-hover:border-accent rounded-xl overflow-hidden preserve-3d hover-tilt transition-all duration-700" vid="372">
+                             <div class="absolute inset-4 border border-white/5 rounded-lg flex items-center justify-center translate-z-20" vid="373">
+                                <div class="w-32 h-32 rounded-full border border-accent flex items-center justify-center animate-pulse-glow" vid="374">
+                                    <div class="w-20 h-20 rounded-full bg-accent/20 blur-xl" vid="375"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="group relative grid grid-cols-1 md:grid-cols-2 gap-12 items-center fx-up" style="transition-delay:0.1s" vid="376">
+                    <div class="order-2 md:order-2 space-y-8 md:text-right md:items-end md:flex md:flex-col" vid="377">
+                        <div class="flex items-center gap-4 md:flex-row-reverse" vid="378">
+                            <span class="font-mono text-accent" vid="379">02</span>
+                            <div class="h-[1px] w-12 bg-accent/40" vid="380"></div>
+                            <span class="font-mono text-xs uppercase tracking-widest border border-white/10 px-3 py-1 text-white/70" vid="381">Education</span>
+                        </div>
+                        <h3 class="font-sans text-4xl md:text-6xl font-bold group-hover:text-accent transition-colors duration-500" vid="382">School Management</h3>
+                        <p class="text-white/60 text-lg font-light max-w-md font-mono" vid="383">
+                            Full-stack school administration platform handling students, teachers, grades, and scheduling with dashboards.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-xs text-white/40 uppercase md:justify-end" vid="384">
+                        <span vid="385">Vue.js</span> &bull; <span vid="386">Laravel</span> &bull; <span vid="387">MySQL</span>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-1 perspective-1000" vid="388">
+                        <div class="relative h-[400px] w-full bg-card border border-white/5 group-hover:border-accent rounded-xl overflow-hidden preserve-3d hover-tilt transition-all duration-700" vid="389">
+                            <div class="absolute top-10 right-10 left-10 bottom-10 grid grid-cols-2 gap-4 translate-z-20" vid="390">
+                                <div class="bg-white/5 rounded-sm h-full" vid="391"></div>
+                                <div class="bg-white/5 rounded-sm h-full grid grid-rows-3 gap-4" vid="392">
+                                    <div class="bg-white/5 rounded-sm" vid="393"></div>
+                                    <div class="bg-white/5 rounded-sm" vid="394"></div>
+                                    <div class="bg-accent/20 rounded-sm border border-accent/30" vid="395"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+             
+             <div class="mt-32 flex justify-center fx-up" vid="396">
+                <a href="https://github.com/ArthOfficial" target="_blank" class="btn-primary px-10 py-5 font-mono text-sm uppercase tracking-widest" vid="397">
+                    View All on GitHub
+                </a>
+             </div>
+
+        </div>
+    </section>
+
+    
+    <section id="contact" class="relative min-h-screen flex flex-col items-center justify-center bg-void z-20 overflow-hidden pt-20" vid="398">
+        
+        <div class="absolute inset-0 bg-gradient-radial from-accent/5 to-transparent opacity-20" vid="399"></div>
+        
+        <div class="relative z-10 text-center mb-16 fx-up" vid="400">
+            <h2 class="font-sans text-[10vw] font-medium leading-[0.9] tracking-tight brace-wrapper" vid="401">
+                Contact<span class="font-light" vid="402"> Us</span>
+            </h2>
+            <h3 class="font-sans text-[8vw] font-medium leading-[0.9] tracking-tight text-accent" vid="403">
+                One click away
+            </h3>
+        </div>
+
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-6xl px-6 relative z-10 mb-24 fx-stagger" vid="404">
+            
+            
+            <div class="group relative p-12 border border-accent bg-accent text-black rounded-2xl transition-all duration-500 overflow-hidden flex flex-col justify-center min-h-[300px]" vid="405">
+                <h3 class="font-sans text-4xl font-bold mb-8" vid="406">FOR WORK</h3>
+                <div class="font-mono text-xs uppercase tracking-widest mb-2 opacity-60" vid="407">Send an email at</div>
+                <a href="mailto:dev.narcox@gmail.com" class="font-mono text-lg font-bold block mb-4" vid="408">dev.narcox@gmail.com</a>
+            </div>
+
+            
+            <div class="group relative p-12 border border-accent rounded-2xl bg-transparent hover:bg-white/5 transition-all duration-500 overflow-hidden flex flex-col justify-center min-h-[300px]" vid="409">
+                <h3 class="font-sans text-4xl font-bold mb-8 text-accent" vid="410">All Projects</h3>
+                 <div class="font-mono text-xs uppercase tracking-widest mb-2 text-accent/60" vid="411">GitHub profile</div>
+                <a href="https://github.com/ArthOfficial" target="_blank" rel="noreferrer" class="font-mono text-lg font-bold block mb-4 text-accent" vid="412">github.com/ArthOfficial</a>
+            </div>
+
+        </div>
+
+        
+        
+        <div class="w-full max-w-6xl px-6 mb-24 fx-up" vid="413">
+            <div id="drop-note-card" class="group bg-card border border-white/5 rounded-2xl p-12 md:p-16 grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative overflow-hidden cursor-not-allowed" vid="414" aria-disabled="true">
+                <div
+                    id="drop-note-overlay"
+                    class="absolute inset-0 z-20 flex items-center justify-center border border-red-500/20 bg-[linear-gradient(135deg,rgba(150,0,24,0.16),rgba(14,0,0,0.84))] opacity-0 transition-opacity duration-300 group-hover:opacity-100 backdrop-blur-sm"
+                >
+                    <div class="mx-6 rounded-2xl border border-red-300/25 bg-red-500/10 px-8 py-6 text-center shadow-[0_0_60px_rgba(255,40,40,0.12)]">
+                        <div class="font-mono text-[11px] uppercase tracking-[0.35em] text-red-100/60">Drop A Note</div>
+                        <div class="mt-3 font-sans text-3xl font-semibold text-red-50">Currently Unavailable</div>
+                        <p class="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-red-100/55">Please use email directly for now</p>
+                    </div>
+                </div>
+                
+                <div class="aspect-square relative flex items-center justify-center" vid="415">
+                    <div class="wireframe-globe w-full h-full animate-spin-slow absolute inset-0" vid="416"></div>
+                </div>
+                
+                <div vid="417">
+                    <h3 class="font-sans text-5xl font-medium mb-4 text-accent" vid="418">Drop a note</h3>
+                    <p class="font-mono text-xs text-accent/60 mb-12 max-w-xs" vid="419">This contact panel is temporarily disabled. Hover or tap the card to see the status.</p>
+                    
+                    <form id="contact-form" class="space-y-8" vid="420">
+                        <div vid="421">
+                            <label class="font-mono text-xs text-accent uppercase block mb-2" vid="422" for="contact-name">Name</label>
+                            <input id="contact-name" name="name" type="text" required disabled class="w-full bg-transparent border-0 border-b border-accent/20 text-white/40 font-mono text-sm px-0 py-3 outline-none placeholder:text-white/20" placeholder="Your name" />
+                        </div>
+                        <div vid="424">
+                            <label class="font-mono text-xs text-accent uppercase block mb-2" vid="425" for="contact-email">Email</label>
+                            <input id="contact-email" name="email" type="email" required disabled class="w-full bg-transparent border-0 border-b border-accent/20 text-white/40 font-mono text-sm px-0 py-3 outline-none placeholder:text-white/20" placeholder="your@email.com" />
+                        </div>
+                        <div vid="427">
+                            <label class="font-mono text-xs text-accent uppercase block mb-2" vid="428" for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="5" required disabled class="w-full bg-transparent border border-accent/20 text-white/40 font-mono text-sm px-4 py-3 outline-none placeholder:text-white/20 rounded-2xl resize-none" placeholder="Tell me what you want to build..."></textarea>
+                        </div>
+                        
+                        <button type="submit" disabled class="btn-primary px-8 py-3 mt-4 text-sm font-mono uppercase opacity-60 saturate-0" vid="430">Currently Disabled</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="w-full border-t border-white/5 py-12 px-6" vid="431">
+            <div class="max-w-7xl mx-auto" vid="432">
+              <div class="flex flex-col md:flex-row justify-between items-center text-white/30 font-mono text-xs uppercase tracking-widest pt-8" vid="433">
+                    <p vid="434">&copy; 2026 Arth / Narco. All rights reserved.</p>
+                
+                 <div class="flex gap-12 my-8 md:my-0" vid="435">
+                  <a href="https://github.com/ArthOfficial" target="_blank" rel="noreferrer" class="brace-wrapper hover:text-accent transition-colors" vid="436">GitHub</a>
+                  <a href="mailto:dev.narcox@gmail.com" class="brace-wrapper hover:text-accent transition-colors" vid="437">Email</a>
+                  <a href="https://www.youtube.com/@NarcoGam3X" target="_blank" rel="noreferrer" class="brace-wrapper hover:text-accent transition-colors" vid="438">YouTube</a>
+                </div>
+
+                <p class="flex items-center gap-2" vid="439">Privacy Policy</p>
+              </div>
+            </div>
+        </footer>
+    </section>
+
+    
+    <svg style="display: none;" vid="440">
+        <filter id="turbulence" vid="441">
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="turbulence" vid="442"></feTurbulence>
+            <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G" vid="443"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    <script vid="444">
+      
+      (function(){
+        const pl = document.getElementById('preloader');
+        const cv = document.getElementById('pl-canvas');
+        const cx = cv.getContext('2d');
+        let W, H;
+        function rsz(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+        rsz(); window.addEventListener('resize', rsz);
+
+        
+        let ang = 0, done = false;
+        const pts = Array.from({length:90},()=>({
+          x:Math.random()*3000, y:Math.random()*2000,
+          vx:(Math.random()-.5)*.55, vy:(Math.random()-.5)*.55,
+          r:Math.random()*1.6+.3, op:Math.random()*.45+.08
+        }));
+
+        function proj(x,y,z,ox,oy){ const f=420,s=f/(f+z); return {x:ox+x*s,y:oy+y*s,s}; }
+
+        function frame(){
+          cx.clearRect(0,0,W,H);
+          const ox=W/2, oy=H/2;
+          
+          pts.forEach(p=>{
+            p.x+=p.vx; p.y+=p.vy;
+            if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+            if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+            cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            cx.fillStyle=`rgba(201, 243, 29,${p.op})`; cx.fill();
+          });
+          
+          for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+            const dx=pts[j].x-pts[i].x, dy=pts[j].y-pts[i].y, d=Math.hypot(dx,dy);
+            if(d<120){ cx.beginPath(); cx.strokeStyle=`rgba(201, 243, 29,${.12-d/1000})`;
+              cx.lineWidth=.5; cx.moveTo(pts[i].x,pts[i].y); cx.lineTo(pts[j].x,pts[j].y); cx.stroke(); }
+          }
+          
+          ang += .007;
+          const s = Math.min(W,H)*.17;
+          const c1=Math.cos(ang),s1=Math.sin(ang),c2=Math.cos(ang*.65),s2=Math.sin(ang*.65);
+          function rot(x,y,z){
+            const nx=x*c1-z*s1, nz=x*s1+z*c1;
+            const ny=y*c2-nz*s2, nz2=y*s2+nz*c2;
+            return {x:nx,y:ny,z:nz2};
+          }
+          const verts=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+            .map(v=>{ const r=rot(v[0]*s,v[1]*s,v[2]*s); return proj(r.x,r.y,r.z+380,ox,oy); });
+          [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{
+            const g=cx.createLinearGradient(verts[a].x,verts[a].y,verts[b].x,verts[b].y);
+            g.addColorStop(0,'rgba(201, 243, 29,.85)'); g.addColorStop(1,'rgba(100, 255, 100,.85)');
+            cx.beginPath(); cx.moveTo(verts[a].x,verts[a].y); cx.lineTo(verts[b].x,verts[b].y);
+            cx.strokeStyle=g; cx.lineWidth=1.3; cx.stroke();
+          });
+          
+          if(!done) requestAnimationFrame(frame);
+        }
+        frame();
+
+        
+        setTimeout(()=>{
+          document.querySelectorAll('.pl-logo .letter').forEach((l,i)=>setTimeout(()=>l.classList.add('show'),i*80));
+          document.querySelector('.pl-tag').classList.add('show');
+          document.querySelector('.pl-progress-wrap').classList.add('show');
+          document.querySelector('.pl-pct').classList.add('show');
+          setTimeout(()=>document.querySelector('.pl-progress').classList.add('go'),120);
+          let n=0; const pctEl=document.querySelector('.pl-pct');
+          const iv=setInterval(()=>{ n+=Math.floor(Math.random()*4)+1; if(n>=100){n=100;clearInterval(iv);} pctEl.textContent=n+'%'; },60);
+        },200);
+
+        
+        setTimeout(()=>{ done=true; pl.classList.add('done'); setTimeout(()=>pl.style.display='none',1700); },3500);
+      })();
+
+      
+      window.addEventListener('scroll',()=>{
+        const sb=document.getElementById('scroll-bar');
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        sb.style.width=(window.scrollY/max*100)+'%';
+      });
+
+      
+      window.addEventListener('scroll',()=>{
+        const nav=document.querySelector('nav');
+        if(window.scrollY>60) nav.classList.add('nav-glass');
+        else nav.classList.remove('nav-glass');
+      });
+
+      
+      const fxObs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('on');
+            
+            e.target.querySelectorAll('.skill-fill[data-w]').forEach(b=>b.style.width=b.dataset.w);
+          }
+        });
+      },{threshold:0.12});
+      document.querySelectorAll('.fx-up,.fx-left,.fx-right,.fx-zoom,.fx-pop,.fx-clip,.fx-stagger').forEach(el=>fxObs.observe(el));
+
+      
+      let rx=0,ry=0,rmx=0,rmy=0;
+      document.addEventListener('mousemove',e=>{rmx=e.clientX;rmy=e.clientY;});
+      (function animRing(){
+        rx+=(rmx-rx)*.12; ry+=(rmy-ry)*.12;
+        const ring=document.getElementById('cursor-ring');
+        if(ring){ring.style.left=rx+'px';ring.style.top=ry+'px';}
+        requestAnimationFrame(animRing);
+      })();
+
+      
+      window.addEventListener('scroll',()=>{
+        const sy=window.scrollY;
+        document.querySelectorAll('[data-px]').forEach(el=>{
+          el.style.transform=`translateY(${sy*parseFloat(el.dataset.px)}px)`;
+        });
+      });
+
+        
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+
+            cursor.style.left = `${cursorX}px`;
+            cursor.style.top = `${cursorY}px`;
+            
+            cursorFollower.style.left = `${followerX}px`;
+            cursorFollower.style.top = `${followerY}px`;
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        
+        const magnetElements = document.querySelectorAll('.hover-magnet');
+        magnetElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                document.body.classList.add('hover-magnet');
+                const rect = el.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const dist = el.dataset.magnet || 20;
+
+                const moveX = (e.clientX - centerX) * 0.3;
+                const moveY = (e.clientY - centerY) * 0.3;
+
+                el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('hover-magnet');
+                el.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        
+        const tiltElements = document.querySelectorAll('.hover-tilt');
+        tiltElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up, .line-reveal, .reveal-scale').forEach(el => observer.observe(el));
+
+        
+        
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.size = Math.random() * 2 + 0.5;
+                this.baseOpacity = Math.random() * 0.5 + 0.25;
+                this.hue = Math.random() > 0.5 ? 80 : 120; 
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue},80%,70%,${this.baseOpacity})`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = `hsla(${this.hue},80%,70%,0.8)`;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+        }
+        initParticles();
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, i) => {
+                p.update(); p.draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[j].x - p.x, dy = particles[j].y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(201, 243, 29,${0.22 - dist / 600})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        
+        (function(){
+          const ac = document.getElementById('ascii-canvas');
+          if(!ac) return;
+          const ax = ac.getContext('2d');
+          const WAVE_COLS = 28;
+          const WAVE_ROWS = 10;
+          let CW, CH;
+          
+          function resizeAscii() {
+            ac.width = ac.offsetWidth;
+            ac.height = ac.offsetHeight;
+            CW = Math.floor(ac.width  / WAVE_COLS);
+            CH = Math.floor(ac.height / WAVE_ROWS);
+          }
+          resizeAscii();
+          window.addEventListener('resize', resizeAscii);
+
+          const WAVE_CHARS = '01{}[]/\\+=-_<>|';
+          const cellChar = Array.from({length: WAVE_COLS * WAVE_ROWS},
+            () => WAVE_CHARS[Math.floor(Math.random() * WAVE_CHARS.length)]);
+
+          function drawASCII(){
+            ax.clearRect(0, 0, ac.width, ac.height);
+            const t = Date.now() / 1000;
+            ax.font = `bold 13px "Space Grotesk", monospace`;
+            ax.textAlign = 'center';
+
+            for(let row = 0; row < WAVE_ROWS; row++){
+              for(let col = 0; col < WAVE_COLS; col++){
+                const wave = Math.sin(t * 1.1 + col * 0.45 + row * 0.9);
+                const op = (wave + 1) / 2 * 0.51 + 0.04;
+                const yOff = Math.sin(t * 0.7 + col * 0.3) * 7;
+
+                const x = col * CW + CW / 2;
+                const y = row * CH + CH / 2 + yOff;
+
+                
+                const hue = 70 + Math.sin(t * 0.4 + col * 0.2) * 40; 
+                ax.fillStyle = `hsla(${hue},90%,50%,${op})`;
+                ax.fillText(cellChar[row * WAVE_COLS + col], x, y);
+              }
+            }
+          }
+
+          setInterval(drawASCII, 50);
+        })();
+
+        
+        const dropNoteOverlay = document.getElementById('drop-note-overlay');
+        if (dropNoteOverlay) {
+            let dropNoteTimeout;
+            dropNoteOverlay.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                dropNoteOverlay.style.opacity = '1';
+                clearTimeout(dropNoteTimeout);
+                dropNoteTimeout = window.setTimeout(() => {
+                    dropNoteOverlay.style.opacity = '';
+                }, 1400);
+            });
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+                const subject = encodeURIComponent(`Portfolio enquiry from ${name || 'Visitor'}`);
+                const body = encodeURIComponent([
+                    `Name: ${name}`,
+                    `Email: ${email}`,
+                    '',
+                    message
+                ].join('\n'));
+                window.location.href = `mailto:dev.narcox@gmail.com?subject=${subject}&body=${body}`;
+            });
+        }
+
+        const heroTitle = document.getElementById('hero-title');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if(scrolled < 1000) {
+                heroTitle.style.transform = `rotateX(${scrolled * 0.1}deg) scale(${1 - scrolled * 0.0005})`;
+                heroTitle.style.opacity = 1 - scrolled * 0.002;
+            }
+        });
+
+    </script>
+
+</body></html>
+
+

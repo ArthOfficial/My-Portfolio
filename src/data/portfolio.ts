@@ -5,6 +5,7 @@ export type PortfolioVersion =
   | 'design-3'
   | 'design-4'
   | 'design-5'
+  | 'design-6'
 
 export const CURRENT_YEAR = new Date().getFullYear()
 export const START_YEAR = 2023
@@ -21,6 +22,7 @@ export const VERSION_OPTIONS: Array<{
     { id: 'design-3', label: 'Design 3', shortLabel: 'v4.0' },
     { id: 'design-4', label: 'Design 4', shortLabel: 'v5.0' },
     { id: 'design-5', label: 'Design 5', shortLabel: 'v6.0' },
+    { id: 'design-6', label: 'Design 6', shortLabel: 'v7.0' },
   ]
 
 export const portfolioData = {

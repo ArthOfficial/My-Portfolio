@@ -18,12 +18,13 @@ import TechMarquee from './components/TechMarquee'
 import Work from './components/Work'
 import Contact from './components/Contact'
 import VersionSwitcher from './components/VersionSwitcher'
+import Design6Page from './components/design6/Design6Page'
 
 import type { PortfolioVersion } from './data/portfolio'
 
 const VERSION_STORAGE_KEY = 'portfolio-selected-version'
 
-const htmlVersionMap: Record<Exclude<PortfolioVersion, 'default'>, string> = {
+const htmlVersionMap: Partial<Record<PortfolioVersion, string>> = {
   'design-1': '/Designs/design1.html',
   'design-2': '/Designs/design2.html',
   'design-3': '/Designs/design3.html',
@@ -44,7 +45,8 @@ function getInitialVersion(): PortfolioVersion {
     storedVersion === 'design-2' ||
     storedVersion === 'design-3' ||
     storedVersion === 'design-4' ||
-    storedVersion === 'design-5'
+    storedVersion === 'design-5' ||
+    storedVersion === 'design-6'
   ) {
     return storedVersion
   }
@@ -60,16 +62,12 @@ export default function App() {
 
   useEffect(() => {
     window.localStorage.setItem(VERSION_STORAGE_KEY, currentVersion)
-    document.body.classList.toggle('iframe-version-active', currentVersion !== 'default')
-    document.body.classList.toggle('default-version-active', currentVersion === 'default')
+    document.body.classList.toggle('iframe-version-active', Boolean(htmlVersionMap[currentVersion]))
+    document.body.classList.toggle('default-version-active', currentVersion === 'default' || currentVersion === 'design-6')
   }, [currentVersion])
 
   const currentFrame = useMemo(() => {
-    if (currentVersion === 'default') {
-      return null
-    }
-
-    return htmlVersionMap[currentVersion]
+    return htmlVersionMap[currentVersion] ?? null
   }, [currentVersion])
 
   const handleVersionChange = (version: PortfolioVersion) => {
@@ -98,6 +96,15 @@ export default function App() {
           className="html-version-frame"
         />
       </div>
+    )
+  }
+
+  if (currentVersion === 'design-6') {
+    return (
+      <>
+        {floatingVersionSwitcher}
+        <Design6Page />
+      </>
     )
   }
 
