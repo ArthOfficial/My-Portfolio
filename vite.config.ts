@@ -1,19 +1,20 @@
-import path from "path";
-import { fileURLToPath } from "url";
-import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
-import { viteSingleFile } from "vite-plugin-singlefile";
+import path from 'node:path'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "src"),
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        design1: path.resolve(__dirname, 'Designs/design1.html'),
+        design2: path.resolve(__dirname, 'Designs/design2.html'),
+        design3: path.resolve(__dirname, 'Designs/design3.html'),
+        design4: path.resolve(__dirname, 'Designs/design4.html'),
+        design5: path.resolve(__dirname, 'Designs/design5.html'),
+      },
     },
   },
-});
+})
