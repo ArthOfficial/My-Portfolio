@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 
 import { v3Data } from './v3Data'
-import { EASE_OUT, SPRING_LAYOUT, SPRING_SNAPPY } from './v3Motion'
+import { EASE_OUT, SPRING_LAYOUT, SPRING_SNAPPY, dropInProps, waveDelay } from './v3Motion'
 
 type CapFilter = 'All' | 'Frontend' | 'Backend' | 'AI' | 'Systems'
 
@@ -86,7 +86,10 @@ export default function V3Capabilities() {
   return (
     <section id="v3-capabilities" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <motion.div
+          {...dropInProps(0, 16, 0.44)}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+        >
           <div>
             <span className="v3-eyebrow mb-3">
               <span className="v3-eyebrow-dot" />
@@ -122,25 +125,27 @@ export default function V3Capabilities() {
               )
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Shifting & Flying Reflow Grid (Framer Motion layout + AnimatePresence popLayout) */}
+        {/* Top-to-Bottom Entering & Flying Reflow Grid */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16"
         >
           <AnimatePresence mode="popLayout">
-            {visible.map(({ num, title, desc, tags, Icon }) => (
+            {visible.map(({ num, title, desc, tags, Icon }, idx) => (
               <motion.div
                 key={num}
                 layout
-                initial={{ opacity: 0, scale: 0.94, filter: 'blur(3px)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.94, filter: 'blur(3px)' }}
+                initial={{ opacity: 0, y: -16, scale: 0.96, filter: 'blur(3px)' }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                viewport={{ once: true, amount: 0.14 }}
+                exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(2px)' }}
                 transition={{
                   layout: SPRING_LAYOUT,
-                  opacity: { duration: 0.24, ease: EASE_OUT },
-                  scale: { duration: 0.24, ease: EASE_OUT },
+                  opacity: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
+                  y: { duration: 0.34, delay: waveDelay(idx), ease: EASE_OUT },
+                  scale: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
                 }}
                 className="v3-card v3-card-interactive p-6 flex flex-col justify-between min-h-[224px]"
               >
@@ -173,7 +178,7 @@ export default function V3Capabilities() {
       </div>
 
       {/* Subtle Paper Marquee */}
-      <div className="v3-marquee-wrap overflow-hidden border-y border-[#e6e4de] bg-white/70 py-5 space-y-3 select-none">
+      <div className="v3-marquee-wrap overflow-hidden border-y border-[#e6e4de] bg-white/75 py-5 space-y-3 select-none">
         <div className="v3-marquee-l">
           {row1.map((item, idx) => (
             <span

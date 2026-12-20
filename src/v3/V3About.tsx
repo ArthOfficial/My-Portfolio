@@ -2,19 +2,13 @@ import { motion } from 'motion/react'
 import { ArrowUpRight, Building2, GraduationCap } from 'lucide-react'
 
 import { v3Data } from './v3Data'
-import { EASE_OUT } from './v3Motion'
+import { dropInProps } from './v3Motion'
 
 export default function V3About() {
   return (
     <section id="v3-about" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.44, ease: EASE_OUT }}
-          className="mb-10"
-        >
+        <motion.div {...dropInProps(0, 12, 0.36)} className="mb-10">
           <span className="v3-eyebrow">
             <span className="v3-eyebrow-dot" />
             About Me
@@ -22,13 +16,7 @@ export default function V3About() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: EASE_OUT }}
-            className="lg:col-span-7 space-y-8"
-          >
+          <motion.div {...dropInProps(1, 18, 0.48)} className="lg:col-span-7 space-y-8">
             <h2 className="font-display text-3xl sm:text-5xl font-bold leading-[1.08] tracking-[-0.03em] text-[#111113]">
               {v3Data.about.headline[0]}{' '}
               <span className="text-[#71717a]">{v3Data.about.headline[1]}</span>{' '}
@@ -64,10 +52,7 @@ export default function V3About() {
             {v3Data.about.stats.map(({ value, label }, idx) => (
               <motion.div
                 key={label}
-                initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.42, delay: idx * 0.06, ease: EASE_OUT }}
+                {...dropInProps(idx + 1, 16, 0.42)}
                 className="v3-card v3-card-interactive p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
                 <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111113]">

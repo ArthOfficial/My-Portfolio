@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 
 import { CURRENT_YEAR, v3Data } from './v3Data'
-import { EASE_OUT } from './v3Motion'
+import { EASE_OUT, dropInProps } from './v3Motion'
 
 type V3ContactProps = {
   onNavigateHome: () => void
@@ -42,13 +42,7 @@ export default function V3Contact({ onNavigateHome }: V3ContactProps) {
   return (
     <section id="v3-contact" className="relative z-10 pt-24 pb-12 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="text-center mb-14"
-        >
+        <motion.div {...dropInProps(0, 18, 0.48)} className="text-center mb-14">
           <span className="v3-eyebrow mb-4">
             <span className="v3-eyebrow-dot" />
             Get in Touch
@@ -67,10 +61,7 @@ export default function V3Contact({ onNavigateHome }: V3ContactProps) {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.42, delay: idx * 0.05, ease: EASE_OUT }}
+                {...dropInProps(idx, 16, 0.42)}
                 className="v3-card v3-card-interactive p-6 flex flex-col justify-between min-h-[185px]"
               >
                 <div>

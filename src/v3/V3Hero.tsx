@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 
 import { v3Data } from './v3Data'
-import { EASE_OUT, SPRING_LAYOUT } from './v3Motion'
+import { EASE_OUT, SPRING_LAYOUT, waveDelay } from './v3Motion'
 
 interface BentoCardItem {
   id: string
@@ -23,7 +23,7 @@ interface BentoCardItem {
   sub: string
   icon: 'terminal' | 'activity' | 'award' | 'cpu'
   tone: string
-  span?: string
+  bars: number[]
 }
 
 const INITIAL_BENTO: BentoCardItem[] = [
@@ -35,7 +35,7 @@ const INITIAL_BENTO: BentoCardItem[] = [
     sub: 'Paper 26.3 · Outbound Agent · -96% API calls',
     icon: 'terminal',
     tone: '#059669',
-    span: 'sm:col-span-2',
+    bars: [68, 76, 84, 92, 98, 100],
   },
   {
     id: 'pinger',
@@ -44,7 +44,8 @@ const INITIAL_BENTO: BentoCardItem[] = [
     metric: '60d Guard',
     sub: 'Zero-dep keep-alive workflows',
     icon: 'activity',
-    tone: '#2563eb',
+    tone: '#0d9488',
+    bars: [85, 92, 88, 96, 94, 100],
   },
   {
     id: 'amd',
@@ -54,6 +55,7 @@ const INITIAL_BENTO: BentoCardItem[] = [
     sub: 'LabLab · NativelyAI Certified',
     icon: 'award',
     tone: '#d97706',
+    bars: [60, 74, 82, 90, 96, 100],
   },
   {
     id: 'kryinlabs',
@@ -62,8 +64,8 @@ const INITIAL_BENTO: BentoCardItem[] = [
     metric: '35+ Repos',
     sub: 'AI Workspaces · SaaS · Physical AI',
     icon: 'cpu',
-    tone: '#7c3aed',
-    span: 'sm:col-span-2',
+    tone: '#2563eb',
+    bars: [55, 68, 75, 86, 94, 100],
   },
 ]
 
@@ -85,13 +87,13 @@ export default function V3Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const [cards, setCards] = useState<BentoCardItem[]>(INITIAL_BENTO)
 
-  // Scroll-linked subtle parallax shift (compositor-only y transform)
+  // Subtle scroll-linked parallax (compositor-only y transform)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   })
-  const rawShiftLeft = useTransform(scrollYProgress, [0, 1], [0, -32])
-  const rawShiftRight = useTransform(scrollYProgress, [0, 1], [0, -56])
+  const rawShiftLeft = useTransform(scrollYProgress, [0, 1], [0, -28])
+  const rawShiftRight = useTransform(scrollYProgress, [0, 1], [0, -48])
   const shiftLeft = useSpring(rawShiftLeft, { stiffness: 140, damping: 24 })
   const shiftRight = useSpring(rawShiftRight, { stiffness: 120, damping: 22 })
 
@@ -118,15 +120,16 @@ export default function V3Hero() {
     <section
       ref={sectionRef}
       id="v3-top"
-      className="relative z-10 min-h-[94vh] flex items-center pt-28 pb-20 px-5 sm:px-8"
+      className="relative z-10 min-h-[92vh] flex items-center pt-28 pb-20 px-5 sm:px-8"
     >
       <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        {/* Left: Choreographed Editorial Intro */}
+        {/* Left: Top-to-Bottom Choreographed Editorial Intro */}
         <motion.div style={{ y: shiftLeft }} className="lg:col-span-7 space-y-7">
+          {/* Decoration fades in cleanly at 0ms */}
           <motion.div
-            initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.42, ease: EASE_OUT }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.34, ease: EASE_OUT }}
             className="inline-flex flex-wrap items-center gap-2.5 rounded-full bg-white border border-[#e5e4de] px-3.5 py-1.5 shadow-sm"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -140,10 +143,11 @@ export default function V3Hero() {
             </span>
           </motion.div>
 
+          {/* Lead: drops cleanly from top to bottom */}
           <motion.h1
-            initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
+            initial={{ opacity: 0, y: -22, filter: 'blur(4px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT }}
+            transition={{ duration: 0.52, ease: EASE_OUT }}
             className="font-display font-bold text-[clamp(3.2rem,7.8vw,6.2rem)] leading-[0.94] tracking-[-0.04em] text-[#111113]"
           >
             Arth<span className="text-[#2563eb]">.</span>
@@ -152,20 +156,22 @@ export default function V3Hero() {
             </span>
           </motion.h1>
 
+          {/* Support 1: overlaps lead with smaller top-down travel */}
           <motion.p
-            initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
+            initial={{ opacity: 0, y: -14, filter: 'blur(3px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.46, delay: 0.12, ease: EASE_OUT }}
+            transition={{ duration: 0.44, delay: 0.07, ease: EASE_OUT }}
             className="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-xl"
           >
             Creator of <strong className="text-[#111113] font-semibold">KryinLabs</strong>. I design and build
             practical AI workspaces, zero-downtime cloud utilities, self-hosted platforms, and tactile web software.
           </motion.p>
 
+          {/* Support 2: CTAs follow with shrinking gap (120ms) */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.18, ease: EASE_OUT }}
+            transition={{ duration: 0.38, delay: 0.12, ease: EASE_OUT }}
             className="flex flex-wrap items-center gap-3 pt-1"
           >
             <a href="#v3-work" className="v3-btn v3-btn-primary">
@@ -194,7 +200,7 @@ export default function V3Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right: Interactive Flying / Shifting Bento Deck */}
+        {/* Right: Top-to-Bottom Cascading & Shifting Bento Deck */}
         <motion.div style={{ y: shiftRight }} className="lg:col-span-5">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="v3-eyebrow">
@@ -204,7 +210,7 @@ export default function V3Hero() {
             <button
               type="button"
               onClick={shuffleDeck}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e3e1da] bg-white px-3 py-1 text-[11px] font-medium text-[#52525b] hover:text-[#111113] hover:border-[#c8c5bc] active:scale-95 transition-[transform,color,border-color] duration-150"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e3e1da] bg-white px-3 py-1 text-[11px] font-medium text-[#52525b] hover:text-[#111113] hover:border-[#c8c5bc] active:scale-95 transition-[transform,color,border-color] duration-150 shadow-sm"
             >
               <Shuffle className="w-3 h-3" />
               <span>Shift Layout</span>
@@ -217,20 +223,26 @@ export default function V3Hero() {
                 key={card.id}
                 type="button"
                 layout
-                initial={{ opacity: 0, scale: 0.95, y: 14 }}
+                initial={{ opacity: 0, scale: 0.97, y: -18 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{
                   layout: SPRING_LAYOUT,
-                  opacity: { duration: 0.4, delay: 0.14 + index * 0.05, ease: EASE_OUT },
-                  scale: { duration: 0.4, delay: 0.14 + index * 0.05, ease: EASE_OUT },
-                  y: { duration: 0.4, delay: 0.14 + index * 0.05, ease: EASE_OUT },
+                  opacity: { duration: 0.4, delay: waveDelay(index, 0.1), ease: EASE_OUT },
+                  scale: { duration: 0.4, delay: waveDelay(index, 0.1), ease: EASE_OUT },
+                  y: { duration: 0.44, delay: waveDelay(index, 0.1), ease: EASE_OUT },
                 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => promoteCard(card.id)}
-                className={`v3-card v3-card-interactive text-left p-5 flex flex-col justify-between min-h-[132px] ${
+                className={`v3-card v3-card-interactive relative overflow-hidden text-left p-5 flex flex-col justify-between min-h-[138px] ${
                   index === 0 ? 'sm:col-span-2 ring-1 ring-[#111113]/10' : ''
                 }`}
               >
+                {/* Crisp top hairline accent */}
+                <span
+                  className="absolute top-0 left-0 right-0 h-[2.5px] opacity-80"
+                  style={{ backgroundColor: card.tone }}
+                />
+
                 <div className="flex items-center justify-between gap-2 w-full">
                   <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
                     <span className="w-7 h-7 rounded-lg bg-[#f5f4f0] border border-[#e6e4de] flex items-center justify-center">
@@ -246,15 +258,35 @@ export default function V3Hero() {
                   </span>
                 </div>
 
-                <div className="mt-4">
-                  <div className="font-display font-bold text-base text-[#111113]">
-                    {card.title}
+                <div className="mt-4 flex items-end justify-between gap-3">
+                  <div>
+                    <div className="font-display font-bold text-base text-[#111113]">
+                      {card.title}
+                    </div>
+                    <p className="text-xs text-[#71717a] mt-1 leading-relaxed">{card.sub}</p>
                   </div>
-                  <div className="text-xs text-[#71717a] mt-0.5">{card.sub}</div>
+
+                  {/* Subtle studio telemetry bars */}
+                  <div className="flex items-end gap-[3px] h-7 shrink-0 opacity-75" aria-hidden="true">
+                    {card.bars.map((pct, i) => (
+                      <span
+                        key={i}
+                        className="w-1 rounded-full"
+                        style={{
+                          height: `${Math.max(24, pct * 0.28)}px`,
+                          backgroundColor: i === card.bars.length - 1 ? card.tone : '#dfddd6',
+                        }}
+                      />
+                    ))}
+                  </div>
                 </div>
               </motion.button>
             ))}
           </div>
+
+          <p className="mt-2.5 px-1 text-[11px] text-[#71717a]">
+            Click any card to promote it, or press <span className="font-medium text-[#27272a]">Shift Layout</span>.
+          </p>
         </motion.div>
       </div>
     </section>
