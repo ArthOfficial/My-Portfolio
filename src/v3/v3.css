@@ -1,0 +1,274 @@
+/* ===================== V3 SCOPED DESIGN SYSTEM ===================== */
+/* Strictly scoped under .v3-root so the existing homepage (/) stays 100% untouched. */
+
+body.v3-route-active {
+  background-color: #05070a;
+  color: #f3f6f5;
+  cursor: auto !important;
+}
+
+body.v3-route-active * {
+  cursor: auto;
+}
+
+body.v3-route-active a,
+body.v3-route-active button {
+  cursor: pointer;
+}
+
+.v3-root {
+  --v3-bg: #05070a;
+  --v3-surface: #0b1016;
+  --v3-surface-2: #101720;
+  --v3-border: rgba(255, 255, 255, 0.08);
+  --v3-border-strong: rgba(255, 255, 255, 0.16);
+  --v3-text: #f3f6f5;
+  --v3-muted: #8b9bb0;
+  --v3-emerald: #10b981;
+  --v3-cyan: #22d3ee;
+  --v3-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--v3-bg);
+  color: var(--v3-text);
+  overflow-x: clip;
+}
+
+.v3-grid-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(16, 185, 129, 0.11), transparent 42%),
+    radial-gradient(circle at 82% 14%, rgba(34, 211, 238, 0.08), transparent 38%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 25%, #000 50%, transparent 100%);
+}
+
+/* Scroll progress bar */
+.v3-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #10b981, #22d3ee);
+  z-index: 80;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+/* Frosted sticky header */
+.v3-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  transition: background-color 220ms var(--v3-ease-out), border-color 220ms var(--v3-ease-out), backdrop-filter 220ms var(--v3-ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.v3-nav.scrolled {
+  background-color: rgba(5, 7, 10, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--v3-border);
+}
+
+/* Tactile press feedback (Emil Kowalski design-engineering standard) */
+.v3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 140ms var(--v3-ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.v3-btn:active {
+  transform: scale(0.97);
+}
+
+.v3-btn-primary {
+  background: #f3f6f5;
+  color: #05070a;
+  padding: 12px 24px;
+}
+
+.v3-btn-primary:hover {
+  background: #ffffff;
+}
+
+.v3-btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid var(--v3-border-strong);
+  padding: 12px 22px;
+}
+
+.v3-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Section eyebrow label */
+.v3-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #34d399;
+}
+
+.v3-kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, #10b981, rgba(34, 211, 238, 0.3));
+}
+
+/* Surface cards with subtle pointer spotlight */
+.v3-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 23, 32, 0.72), rgba(10, 14, 20, 0.88));
+  border: 1px solid var(--v3-border);
+  border-radius: 18px;
+  transition: transform 240ms var(--v3-ease-out), border-color 220ms ease, background-color 220ms ease;
+  overflow: hidden;
+}
+
+.v3-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(34, 211, 238, 0.11),
+    transparent 55%
+  );
+}
+
+.v3-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.v3-card:hover::before {
+  opacity: 1;
+}
+
+/* Entrance reveals (compositor-only, fast & crisp) */
+.v3-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 560ms var(--v3-ease-out), transform 560ms var(--v3-ease-out);
+}
+
+.v3-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Filter pill */
+.v3-chip {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--v3-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--v3-muted);
+  transition: transform 130ms var(--v3-ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.v3-chip:hover {
+  color: #f3f6f5;
+  border-color: var(--v3-border-strong);
+}
+
+.v3-chip:active {
+  transform: scale(0.96);
+}
+
+.v3-chip.active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+/* Infinite marquee */
+@keyframes v3-marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes v3-marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.v3-marquee-track-l {
+  display: flex;
+  width: max-content;
+  animation: v3-marquee-left 30s linear infinite;
+}
+
+.v3-marquee-track-r {
+  display: flex;
+  width: max-content;
+  animation: v3-marquee-right 34s linear infinite;
+}
+
+.v3-marquee-wrap:hover .v3-marquee-track-l,
+.v3-marquee-wrap:hover .v3-marquee-track-r {
+  animation-play-state: paused;
+}
+
+/* Divider */
+.v3-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Subtle live pulse */
+@keyframes v3-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.v3-pulse-ring {
+  animation: v3-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .v3-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .v3-marquee-track-l,
+  .v3-marquee-track-r,
+  .v3-pulse-ring {
+    animation: none !important;
+  }
+}
