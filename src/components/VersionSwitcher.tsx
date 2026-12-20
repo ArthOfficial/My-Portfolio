@@ -6,12 +6,14 @@ import { VERSION_OPTIONS } from '../data/portfolio'
 type VersionSwitcherProps = {
   currentVersion: PortfolioVersion
   onChange: (version: PortfolioVersion) => void
+  onOpenV3?: () => void
   theme?: PortfolioVersion
 }
 
 export default function VersionSwitcher({
   currentVersion,
   onChange,
+  onOpenV3,
   theme = 'default',
 }: VersionSwitcherProps) {
   const [open, setOpen] = useState(false)
@@ -58,6 +60,26 @@ export default function VersionSwitcher({
       </button>
 
       <div className={`version-dropdown ${open ? 'version-dropdown-open' : ''}`}>
+        {onOpenV3 ? (
+          <button
+            onClick={() => {
+              onOpenV3()
+              setOpen(false)
+            }}
+            className="version-option"
+            role="option"
+            aria-selected={false}
+            style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: 4, paddingBottom: 8 }}
+          >
+            <span className="version-option-dot" style={{ background: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+            <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: '#6ee7b7' }}>
+              New /v3
+            </span>
+            <span className="ml-auto font-mono text-[8px] uppercase tracking-widest" style={{ color: '#34d399' }}>
+              preview ↗
+            </span>
+          </button>
+        ) : null}
         {VERSION_OPTIONS.map((option) => (
           <button
             key={option.id}

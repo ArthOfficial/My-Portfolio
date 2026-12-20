@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { useMagnetCursor } from './hooks/useMagnetCursor'
@@ -18,8 +18,12 @@ import TechMarquee from './components/TechMarquee'
 import Work from './components/Work'
 import Contact from './components/Contact'
 import VersionSwitcher from './components/VersionSwitcher'
+import V3Page from './v3/V3Page'
 
 import type { PortfolioVersion } from './data/portfolio'
+
+// Flip this single flag to true whenever you're ready to promote /v3 to the homepage (/)
+const PROMOTE_V3_TO_HOME = false
 
 const VERSION_STORAGE_KEY = 'portfolio-selected-version'
 
@@ -29,6 +33,12 @@ const htmlVersionMap: Record<Exclude<PortfolioVersion, 'default'>, string> = {
   'design-3': '/Designs/design3.html',
   'design-4': '/Designs/design4.html',
   'design-5': '/Designs/design5.html',
+}
+
+function isV3Pathname(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  if (PROMOTE_V3_TO_HOME && normalized === '/') return true
+  return normalized === '/v3' || normalized.startsWith('/v3/')
 }
 
 function getInitialVersion(): PortfolioVersion {
@@ -52,7 +62,7 @@ function getInitialVersion(): PortfolioVersion {
   return 'default'
 }
 
-export default function App() {
+function DefaultPortfolio({ onOpenV3 }: { onOpenV3: () => void }) {
   const [currentVersion, setCurrentVersion] = useState<PortfolioVersion>(getInitialVersion)
 
   useScrollReveal(currentVersion)
@@ -82,6 +92,7 @@ export default function App() {
       <VersionSwitcher
         currentVersion={currentVersion}
         onChange={handleVersionChange}
+        onOpenV3={onOpenV3}
         theme={currentVersion}
       />
     </div>
@@ -152,4 +163,30 @@ export default function App() {
       </svg>
     </>
   )
+}
+
+export default function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/',
+  )
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const navigate = useCallback((to: string) => {
+    if (window.location.pathname !== to) {
+      window.history.pushState({}, '', to)
+    }
+    setPathname(to)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [])
+
+  if (isV3Pathname(pathname)) {
+    return <V3Page onNavigateHome={() => navigate('/')} />
+  }
+
+  return <DefaultPortfolio onOpenV3={() => navigate('/v3')} />
 }
