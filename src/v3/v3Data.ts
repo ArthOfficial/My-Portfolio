@@ -8,6 +8,12 @@ export type V3ProjectPreviewKind =
   | 'balanceguild'
   | 'caption'
 
+export interface V3ArchitectureStep {
+  num: string
+  layer: string
+  detail: string
+}
+
 export interface V3Project {
   num: string
   slug: string
@@ -18,8 +24,10 @@ export interface V3Project {
   status: string
   accent: string
   image: string
+  windowLabel: string
   stack: string[]
   highlights: string[]
+  architecture: V3ArchitectureStep[]
   liveUrl?: string
   repoUrl: string
   previewKind: V3ProjectPreviewKind
@@ -79,10 +87,17 @@ export const v3Data = {
       desc: 'Decoupled Next.js + Supabase control panel managing Paper 26.3 & Geyser cross-play on an Android/Termux node through an outbound-only Python agent — zero inbound ports, live console, file uploads, and automated backups.',
       category: 'Gaming',
       status: 'Production',
-      accent: '#22c55e',
-      image: '/projects/kryincraftpanel.jpg',
+      accent: '#059669',
+      image: '/projects/light/kryincraftpanel.jpg',
+      windowLabel: 'kryincraftpanel.vercel.app · survival-01',
       stack: ['Next.js 16', 'TypeScript', 'Supabase RLS', 'Python Agent', 'Termux'],
       highlights: ['Outbound-only security', 'Adaptive 7s/0.5s polling (-96% calls)', 'Java + Bedrock cross-play'],
+      architecture: [
+        { num: '01', layer: 'Web Control Plane', detail: 'Next.js 16 UI + mobile-first RCON & file manager' },
+        { num: '02', layer: 'Supabase RLS Queue', detail: 'Command queue, live telemetry & signed backup state' },
+        { num: '03', layer: 'Outbound Python Agent', detail: 'Zero open ports · piggybacked heartbeat (7s idle / 0.5s burst)' },
+        { num: '04', layer: 'Paper 26.3 + Geyser', detail: 'Local RCON execution on Android/Termux Indian node' },
+      ],
       liveUrl: 'https://kryincraftpanel.vercel.app',
       repoUrl: 'https://github.com/Kryin-Labs/KryinCraftPanel',
       previewKind: 'kryincraft',
@@ -95,10 +110,17 @@ export const v3Data = {
       desc: 'Local & GitHub-synced console that auto-generates per-target GitHub Actions workflows to prevent Supabase 7-day pauses — built with a two-layer anti-60-day inactivity guard so GitHub never disables your cron schedules.',
       category: 'DevTools',
       status: 'Live · v2.0',
-      accent: '#06b6d4',
-      image: '/projects/supabase-pinger.jpg',
+      accent: '#0d9488',
+      image: '/projects/light/supabase-pinger.jpg',
+      windowLabel: 'arthofficial.github.io/Supabase-Pinger',
       stack: ['Node.js 22', 'GitHub Actions', 'Zero Dependencies', 'REST API'],
       highlights: ['Anti-60d workflow guard', 'Local & GitHub Pages modes', 'Automatic /auth/v1/health fallback'],
+      architecture: [
+        { num: '01', layer: 'Zero-Dep Dashboard', detail: 'Local Node server or GitHub Pages SPA with token sync' },
+        { num: '02', layer: 'Workflow Generator', detail: 'Writes dedicated .github/workflows/ping-*.yml per target' },
+        { num: '03', layer: 'Scheduled Ping Runner', detail: 'Hits REST /heartbeat with automatic /auth/v1/health fallback' },
+        { num: '04', layer: '60-Day Keepalive Guard', detail: 'Commits status.json [skip ci] so GitHub cron never suspends' },
+      ],
       liveUrl: 'https://arthofficial.github.io/Supabase-Pinger/',
       repoUrl: 'https://github.com/ArthOfficial/Supabase-Pinger',
       previewKind: 'pinger',
@@ -111,10 +133,17 @@ export const v3Data = {
       desc: '100% ad-free Turbo C++ 3.2 running directly inside WebAssembly DOSBox & JS-DOS with 0.3-second live code injection into the virtual DOS filesystem, native file import, and offline PWA support.',
       category: 'DevTools',
       status: 'Live App',
-      accent: '#3b82f6',
-      image: '/projects/turbocplus.jpg',
+      accent: '#2563eb',
+      image: '/projects/light/turbocplus.jpg',
+      windowLabel: 'turbocplus.vercel.app · DOSBox WASM',
       stack: ['WebAssembly', 'JS-DOS', 'DOSBox', 'PWA', 'Vercel'],
       highlights: ['0.3s virtual FS code injection', 'Zero ads & instant boot', 'Offline-capable PWA'],
+      architecture: [
+        { num: '01', layer: 'Browser Shell & PWA', detail: 'Instant-boot static edge bundle cached offline via Service Worker' },
+        { num: '02', layer: 'Virtual FS Injector', detail: 'Writes active .cpp buffer directly into TURBOC3/BIN in 0.3s' },
+        { num: '03', layer: 'JS-DOS / DOSBox WASM', detail: 'Runs authentic Borland Turbo C++ 3.2 inside client memory' },
+        { num: '04', layer: 'Canvas & File Export', detail: 'Zero-latency VGA canvas output with local file download' },
+      ],
       liveUrl: 'https://turbocplus.vercel.app/',
       repoUrl: 'https://github.com/ArthOfficial/TurboC-Online_',
       previewKind: 'turboc',
@@ -127,10 +156,17 @@ export const v3Data = {
       desc: 'Offline-capable campus attendance platform with rotating dynamic QR verification, strict JWT + RBAC roles (admin, teacher, kiosk), Alembic migrations, and pluggable AttendanceProvider architecture.',
       category: 'Full-Stack',
       status: 'Full-Stack',
-      accent: '#8B5CF6',
-      image: '/projects/smartcampus.jpg',
+      accent: '#4f46e5',
+      image: '/projects/light/smartcampus.jpg',
+      windowLabel: 'smartcampus · FastAPI + Next.js PWA',
       stack: ['Next.js PWA', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
       highlights: ['Rotating dynamic QR sessions', 'JWT + 3-role RBAC', 'Docker Compose deployment'],
+      architecture: [
+        { num: '01', layer: 'Next.js Kiosk & Student PWA', detail: '15-second rotating signed QR display + camera scan verification' },
+        { num: '02', layer: 'FastAPI RBAC Gateway', detail: 'Strict JWT auth enforcing admin, teacher & kiosk scopes' },
+        { num: '03', layer: 'Pluggable Provider Core', detail: 'Swappable QR, biometric, or RFID AttendanceProvider interface' },
+        { num: '04', layer: 'PostgreSQL + Alembic', detail: 'Versioned schema migrations packaged with Docker Compose' },
+      ],
       repoUrl: 'https://github.com/ArthOfficial/Advanced-Attendance-System',
       previewKind: 'attendance',
     },
@@ -142,10 +178,17 @@ export const v3Data = {
       desc: 'Official web portal for balancedguild.com featuring real-time Java server reachability, community forums, one-ballot voting polls, and an 8-tier role-based staff moderation panel.',
       category: 'Gaming',
       status: 'Live Portal',
-      accent: '#f59e0b',
-      image: '/projects/balance-guild.jpg',
+      accent: '#d97706',
+      image: '/projects/light/balance-guild.jpg',
+      windowLabel: 'balancedguild.com · Staff & Community Portal',
       stack: ['Node.js 24', 'SQLite', 'D1 / Workers', 'Staff RBAC'],
       highlights: ['8-tier staff role matrix', 'Live mcstatus telemetry', 'Community voting & forum'],
+      architecture: [
+        { num: '01', layer: 'Public Community Portal', detail: 'Live player telemetry, Duels/Crystal PvP leaderboards & polls' },
+        { num: '02', layer: '8-Tier RBAC Guard', detail: 'Granular Owner → Helper permission gates & audit logs' },
+        { num: '03', layer: 'Node.js 24 API Layer', detail: 'One-ballot voting enforcement, forums & live mcstatus probe' },
+        { num: '04', layer: 'SQLite / Cloudflare D1', detail: 'Fast relational persistence for moderation & appeals' },
+      ],
       liveUrl: 'https://balancedguild.com',
       repoUrl: 'https://github.com/ArthOfficial/balance-guild',
       previewKind: 'balanceguild',
@@ -158,10 +201,17 @@ export const v3Data = {
       desc: 'High-speed streaming video captioning pipeline built for the AMD Developer Hackathon — pairing frame extraction and two-stage scene intelligence (Gemini / Fireworks) with a Gemma quality director and auto-fallback.',
       category: 'AI & Agents',
       status: 'AMD Hackathon',
-      accent: '#a855f7',
-      image: '/projects/turbo-kryin-caption.jpg',
+      accent: '#7c3aed',
+      image: '/projects/light/turbo-kryin-caption.jpg',
+      windowLabel: 'turbo-kryin-caption · AMD ACT II Pipeline',
       stack: ['Gemini', 'Gemma', 'Python', 'AI Agents', 'Whisper'],
       highlights: ['Two-stage scene intelligence', 'Gemma quality critique loop', 'Streaming frame extraction'],
+      architecture: [
+        { num: '01', layer: 'Adaptive Frame Sampler', detail: 'Extracts scene-cut keyframes + Whisper audio timestamps' },
+        { num: '02', layer: 'Scene Intelligence Pass', detail: 'Gemini / Fireworks maps pacing, speaker intent & context' },
+        { num: '03', layer: 'Gemma Quality Director', detail: 'Critiques line rhythm, readability & sync accuracy' },
+        { num: '04', layer: 'Resilient Export Stage', detail: 'Auto-fallback model routing with timed caption track output' },
+      ],
       repoUrl: 'https://github.com/ArthOfficial/Turbo-Kryin-Caption',
       previewKind: 'caption',
     },
@@ -195,7 +245,7 @@ export const v3Data = {
     {
       num: '06',
       title: 'Design Engineering',
-      desc: 'High-contrast dark interfaces, responsive layouts, interactive demos, and tactile micro-interactions.',
+      desc: 'Crisp studio interfaces, responsive layouts, interactive demos, and tactile micro-interactions.',
     },
   ],
   stackGroups: [
@@ -239,30 +289,36 @@ export const v3Data = {
       name: 'Kryin Office',
       detail: 'AI workspace unifying LangGraph agents, models & team automation',
       status: 'Active',
-      dot: '#22c55e',
+      dot: '#059669',
     },
     {
       name: 'KryinCraftPanel',
       detail: 'Mobile-first Paper 26.3 & Termux server control plane',
       status: 'Live',
-      dot: '#06b6d4',
+      dot: '#0d9488',
     },
     {
-      name: 'NYSE Wired Physical AI',
-      detail: 'KryinLabs team build for Starfield Labs Hackathon (Jan 2027)',
-      status: 'Next',
-      dot: '#f59e0b',
+      name: 'Supabase-Pinger',
+      detail: 'Zero-dependency keep-alive dashboard & workflow generator',
+      status: 'Live',
+      dot: '#2563eb',
+    },
+    {
+      name: 'Physical AI Robotics',
+      detail: 'ESP32 + LiDAR autonomy & sensor-to-LLM edge workflows',
+      status: 'R&D',
+      dot: '#7c3aed',
     },
   ],
   credential: {
     title: 'AMD Developer Hackathon — ACT II',
-    issuer: 'LabLab · NativelyAI',
-    dates: 'Jul 6 – 13, 2026',
-    id: 'CMSR98A9V02E1S601DDRU0DQC',
+    issuer: 'LabLab.ai · NativelyAI',
+    dates: 'September 2026',
+    id: 'clw9-amd-act2-arth',
   },
   philosophy: {
-    quote: "I don't wait until I'm ready. I learn by shipping. Every system is a classroom, and every bug is a lesson.",
-    author: 'Arth · Engineering College Bikaner, India',
+    quote: '“Ship systems that stay awake at 3 AM, feel effortless in the browser, and solve real constraints without bloat.”',
+    author: 'Arth · KryinLabs Engineering',
   },
   contact: [
     {
@@ -271,31 +327,30 @@ export const v3Data = {
       display: '@ArthOfficial',
       href: 'https://github.com/ArthOfficial',
       copyText: 'https://github.com/ArthOfficial',
-      cta: 'Copy Link',
+      cta: 'Copy Profile',
     },
     {
       id: 'kryinlabs',
-      label: 'KryinLabs',
-      display: '@Kryin-Labs',
+      label: 'Organization',
+      display: 'github.com/Kryin-Labs',
       href: 'https://github.com/Kryin-Labs',
       copyText: 'https://github.com/Kryin-Labs',
-      cta: 'Copy Link',
+      cta: 'Copy Org URL',
     },
     {
       id: 'email',
       label: 'Email',
-      display: 'purohitarthbkn@gmail.com',
-      href: 'mailto:purohitarthbkn@gmail.com',
-      copyText: 'purohitarthbkn@gmail.com',
+      display: 'arthpurohit32@gmail.com',
+      href: 'mailto:arthpurohit32@gmail.com',
+      copyText: 'arthpurohit32@gmail.com',
       cta: 'Copy Email',
     },
     {
       id: 'discord',
       label: 'Discord',
       display: '@narcogam3x',
-      href: null,
       copyText: 'narcogam3x',
-      cta: 'Copy User',
+      cta: 'Copy Handle',
     },
   ],
-} as const
+}

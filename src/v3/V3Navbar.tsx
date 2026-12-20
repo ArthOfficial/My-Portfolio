@@ -35,12 +35,17 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
   const pillTarget = hoveredHref ?? activeHref
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
+    <motion.header
+      initial={{ opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.36, ease: EASE_OUT }}
+      className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none"
+    >
       <div
         className={`pointer-events-auto max-w-6xl mx-auto h-14 px-3 sm:px-4 rounded-full flex items-center justify-between gap-3 transition-[background-color,border-color,box-shadow] duration-200 ${
           scrolled
-            ? 'bg-white/85 backdrop-blur-xl border border-[#e5e4de] shadow-[0_6px_28px_-10px_rgba(17,17,19,0.12)]'
-            : 'bg-white/65 backdrop-blur-md border border-[#ecebe6]'
+            ? 'bg-white/88 backdrop-blur-xl border border-[#e5e4de] shadow-[0_8px_30px_-10px_rgba(17,17,19,0.12)]'
+            : 'bg-white/70 backdrop-blur-md border border-[#ecebe6]'
         }`}
       >
         {/* Brand */}
@@ -123,13 +128,13 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
         </div>
       </div>
 
-      {/* Origin-aware Mobile Menu */}
+      {/* Origin-aware Mobile Menu (drops from top-right trigger) */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -6 }}
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -6 }}
+            exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18, ease: EASE_OUT }}
             style={{ transformOrigin: 'top right' }}
             className="pointer-events-auto md:hidden mt-2 max-w-6xl mx-auto v3-popover p-3 flex flex-col gap-1"
@@ -147,6 +152,6 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }

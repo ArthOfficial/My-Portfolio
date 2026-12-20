@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { Award, Compass, Quote, Rocket } from 'lucide-react'
 
 import { v3Data } from './v3Data'
-import { EASE_OUT } from './v3Motion'
+import { dropInProps } from './v3Motion'
 
 export default function V3Journey() {
   const timelineRef = useRef<HTMLDivElement>(null)
@@ -16,18 +16,20 @@ export default function V3Journey() {
   return (
     <section id="v3-journey" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left: Scroll-Driven Timeline Rail */}
+        {/* Left: Scroll-Driven Top-to-Bottom Timeline Rail */}
         <div className="lg:col-span-7">
-          <span className="v3-eyebrow mb-3">
-            <span className="v3-eyebrow-dot" />
-            Engineering Journey
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113] mb-12">
-            How It Evolved
-          </h2>
+          <motion.div {...dropInProps(0, 14, 0.4)}>
+            <span className="v3-eyebrow mb-3">
+              <span className="v3-eyebrow-dot" />
+              Engineering Journey
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113] mb-12">
+              How It Evolved
+            </h2>
+          </motion.div>
 
-          <div ref={timelineRef} className="relative pl-8 space-y-8">
-            {/* Static track + scroll-driven animated ink rail */}
+          <div ref={timelineRef} className="relative pl-8 space-y-6">
+            {/* Static track + scroll-driven top-down animated ink rail */}
             <div className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-[#e6e4de] rounded-full" />
             <motion.div
               style={{ scaleY, transformOrigin: 'top center' }}
@@ -37,10 +39,7 @@ export default function V3Journey() {
             {v3Data.timeline.map((item, idx) => (
               <motion.div
                 key={item.year}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.44, delay: idx * 0.05, ease: EASE_OUT }}
+                {...dropInProps(idx, 16, 0.42)}
                 className="relative v3-card p-6"
               >
                 <span
@@ -59,15 +58,9 @@ export default function V3Journey() {
           </div>
         </div>
 
-        {/* Right: Currently Building + Credential + Philosophy */}
+        {/* Right: Top-to-Bottom Currently Building + Credential + Light Studio Philosophy */}
         <div className="lg:col-span-5 space-y-5 lg:pt-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.46, ease: EASE_OUT }}
-            className="v3-card p-6"
-          >
+          <motion.div {...dropInProps(0, 16, 0.44)} className="v3-card p-6">
             <div className="flex items-center justify-between mb-5">
               <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#111113]">
                 <Rocket className="w-3.5 h-3.5 text-[#2563eb]" />
@@ -96,13 +89,7 @@ export default function V3Journey() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.46, delay: 0.06, ease: EASE_OUT }}
-            className="v3-card p-6"
-          >
+          <motion.div {...dropInProps(1, 16, 0.44)} className="v3-card p-6">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-700 mb-2">
               <Award className="w-4 h-4 text-amber-600" />
               Verified Credential
@@ -118,19 +105,18 @@ export default function V3Journey() {
             </div>
           </motion.div>
 
+          {/* Warm-stone light architectural philosophy card (cohesive with white theme) */}
           <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.46, delay: 0.12, ease: EASE_OUT }}
-            className="v3-card p-6 bg-[#111113] !border-[#111113] text-white"
+            {...dropInProps(2, 16, 0.44)}
+            className="v3-card relative overflow-hidden p-6 !bg-[#f4f3ee] !border-[#dfddd6]"
           >
-            <Quote className="w-5 h-5 text-zinc-500 mb-3" />
-            <p className="font-display text-lg sm:text-xl font-medium leading-snug text-white">
+            <span className="absolute left-0 top-0 bottom-0 w-1 bg-[#2563eb]" aria-hidden="true" />
+            <Quote className="w-5 h-5 text-[#2563eb]/50 mb-3" />
+            <p className="font-display text-lg sm:text-xl font-semibold leading-snug text-[#111113]">
               {v3Data.philosophy.quote}
             </p>
-            <footer className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-              <Compass className="w-3.5 h-3.5" />
+            <footer className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525b]">
+              <Compass className="w-3.5 h-3.5 text-[#2563eb]" />
               {v3Data.philosophy.author}
             </footer>
           </motion.blockquote>
