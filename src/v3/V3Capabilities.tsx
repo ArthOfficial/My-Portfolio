@@ -84,7 +84,7 @@ export default function V3Capabilities() {
   const row2 = [...v3Data.marquee.row2, ...v3Data.marquee.row2]
 
   return (
-    <section id="v3-capabilities" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
+    <section id="v3-capabilities" className="relative z-10 scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
         <motion.div
           {...dropInProps(0, 16, 0.44)}
@@ -137,10 +137,9 @@ export default function V3Capabilities() {
               <motion.div
                 key={num}
                 layout
-                initial={{ opacity: 0, y: -16, scale: 0.96, filter: 'blur(3px)' }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                viewport={{ once: true, amount: 0.14 }}
-                exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(2px)' }}
+                initial={{ opacity: 0, y: -14, scale: 0.96, filter: 'blur(2px)' }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: 10, scale: 0.96, filter: 'blur(2px)' }}
                 transition={{
                   layout: SPRING_LAYOUT,
                   opacity: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
@@ -157,7 +156,7 @@ export default function V3Capabilities() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-lg font-bold text-[#111113] mb-2">{title}</h3>
+                  <h3 className="font-sans text-[17px] font-semibold tracking-[-0.02em] text-[#111113] mb-2">{title}</h3>
                   <p className="text-sm text-[#52525b] leading-relaxed">{desc}</p>
                 </div>
 
@@ -183,9 +182,9 @@ export default function V3Capabilities() {
           {row1.map((item, idx) => (
             <span
               key={`r1-${idx}`}
-              className="mx-5 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#d4d1c9] hover:text-[#111113] transition-colors"
+              className="mx-5 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#a1a1aa] hover:text-[#111113] transition-colors"
             >
-              {item} <span className="text-[#2563eb]/40 mx-3">·</span>
+              {item} <span className="text-[#2563eb]/45 mx-3">·</span>
             </span>
           ))}
         </div>
@@ -193,7 +192,7 @@ export default function V3Capabilities() {
           {row2.map((item, idx) => (
             <span
               key={`r2-${idx}`}
-              className="mx-5 font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#e2e0d8] hover:text-[#52525b] transition-colors"
+              className="mx-5 font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#c4c2ba] hover:text-[#52525b] transition-colors"
             >
               {item} <span className="text-[#d4d1c9] mx-3">/</span>
             </span>

@@ -7,6 +7,43 @@ body.v3-route-active {
   cursor: auto !important;
 }
 
+body.v3-route-active::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.v3-route-active::-webkit-scrollbar-track {
+  background: #faf9f6;
+}
+
+body.v3-route-active::-webkit-scrollbar-thumb {
+  background: #d4d1c9;
+  border-radius: 9999px;
+  border: 2px solid #faf9f6;
+}
+
+body.v3-route-active::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.v3-root ::selection {
+  background: #111113;
+  color: #ffffff;
+}
+
+.v3-root :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body.v3-route-active * {
   cursor: auto;
 }
@@ -46,9 +83,9 @@ body.v3-route-active [role='tab'] {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(rgba(17, 17, 19, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 14% 8%, rgba(37, 99, 235, 0.06), transparent 40%),
-    radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.05), transparent 36%);
+    radial-gradient(rgba(17, 17, 19, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 14% 8%, rgba(37, 99, 235, 0.045), transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.035), transparent 36%);
   background-size: 28px 28px, auto, auto;
   mask-image: radial-gradient(ellipse 95% 85% at 50% 20%, #000 55%, transparent 100%);
 }
@@ -182,6 +219,11 @@ body.v3-route-active [role='tab'] {
   display: flex;
   width: max-content;
   animation: v3-marquee-r 38s linear infinite;
+}
+
+.v3-marquee-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .v3-marquee-wrap:hover .v3-marquee-l,

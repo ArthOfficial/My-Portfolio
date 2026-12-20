@@ -65,7 +65,7 @@ export default function V3Work() {
   }
 
   return (
-    <section id="v3-work" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
+    <section id="v3-work" className="relative z-10 scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Top-to-Bottom Header + Origin-Aware Dropdown Selector */}
         <motion.div
@@ -96,7 +96,7 @@ export default function V3Work() {
                   <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
                     Project {active.num} of 0{projects.length}
                   </div>
-                  <div className="font-display font-semibold text-sm text-[#111113] truncate mt-0.5">
+                  <div className="font-sans font-semibold text-sm tracking-[-0.015em] text-[#111113] truncate mt-0.5">
                     {active.title} — {active.category}
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export default function V3Work() {
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="font-display font-semibold text-sm truncate">
+                            <div className="font-sans font-semibold text-sm tracking-[-0.015em] truncate">
                               <span className="font-mono text-xs opacity-60 mr-2">{proj.num}</span>
                               {proj.title}
                             </div>
@@ -305,8 +305,12 @@ export default function V3Work() {
                     </span>
                   </div>
 
-                  {/* Exact 16:9 Aspect Ratio Viewport (fits 1344x756 perfectly with zero crop) */}
-                  <div className="relative aspect-video w-full bg-[#faf9f6] overflow-hidden">
+                  {/* Exact 16:9 Aspect Ratio Viewport (fits 1344x756 perfectly; comfortable height for mobile sandboxes) */}
+                  <div
+                    className={`relative w-full bg-[#faf9f6] overflow-hidden ${
+                      stageMode === 'preview' ? 'aspect-video' : 'min-h-[340px] sm:min-h-0 sm:aspect-video'
+                    }`}
+                  >
                     <AnimatePresence mode="wait" initial={false}>
                       {stageMode === 'preview' ? (
                         <motion.button
