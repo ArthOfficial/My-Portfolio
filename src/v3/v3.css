@@ -4,6 +4,7 @@
 body.v3-route-active {
   background-color: #faf9f6;
   color: #111113;
+  overflow-x: clip !important;
   cursor: auto !important;
 }
 
