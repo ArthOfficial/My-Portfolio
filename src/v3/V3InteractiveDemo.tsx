@@ -1,4 +1,18 @@
 import { useEffect, useState } from 'react'
+import {
+  Activity,
+  Check,
+  ChevronRight,
+  Play,
+  QrCode,
+  RotateCw,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  Terminal,
+  UserCheck,
+} from 'lucide-react'
 
 import type { V3ProjectPreviewKind } from './v3Data'
 
@@ -11,8 +25,8 @@ function KryinCraftDemo() {
   const [input, setInput] = useState('')
   const [logs, setLogs] = useState<string[]>([
     '[00:12:04] [Agent] Connected outbound to Supabase (7s idle / 0.5s burst)',
-    '[00:12:05] [Paper 26.3] Server listening on TCP 25565 · Geyser UDP 19132',
-    '[00:12:08] [Done] Indian Node ready · Type "help", "list", "tps", or "say hi"',
+    '[00:12:05] [Paper 26.3] Listening on TCP 25565 · Geyser UDP 19132',
+    '[00:12:08] [Done] Indian Node ready — try "tps", "list", "status", or "say hi"',
   ])
 
   const pushLog = (line: string) => {
@@ -30,7 +44,7 @@ function KryinCraftDemo() {
       return
     }
     if (status === 'offline' && lower !== 'start') {
-      pushLog('[Warn] Server is offline. Click Start or type "start".')
+      pushLog('[Warn] Server offline. Press Start or type "start".')
       return
     }
     if (lower === 'help') {
@@ -38,40 +52,41 @@ function KryinCraftDemo() {
     } else if (lower === 'list') {
       pushLog('[Paper] Online players (2/20): ArthOfficial (18ms), KryinBot (24ms)')
     } else if (lower === 'tps') {
-      pushLog('[Spark] TPS (1m / 5m / 15m): 20.0, 20.0, 19.98 · Heap: 2.1 / 4.0 GB')
+      pushLog('[Spark] TPS: 20.0, 20.0, 19.98 · Heap: 2.1 / 4.0 GB')
     } else if (lower === 'status') {
-      pushLog('[Agent] Indian Node (Android/Termux) · 0 inbound ports · Polling -96% quota')
+      pushLog('[Agent] Indian Node (Android/Termux) · 0 inbound ports · -96% Vercel calls')
     } else if (lower.startsWith('say ')) {
       pushLog(`[Server] ${cmd.slice(4)}`)
     } else if (lower === 'stop') {
       setStatus('offline')
-      pushLog('[Paper] Saved chunks and stopped gracefully via local RCON.')
+      pushLog('[Paper] Saved chunks and stopped cleanly via local RCON.')
     } else if (lower === 'start') {
       setStatus('online')
       pushLog('[Paper] Started Paper 26.3 + Geyser Bedrock tunnel.')
     } else if (lower === 'restart') {
       setStatus('restarting')
-      pushLog('[Agent] Graceful RCON restart requested...')
+      pushLog('[Agent] Graceful RCON restart queued...')
       window.setTimeout(() => {
         setStatus('online')
         pushLog('[Done] Server back online (20.0 TPS).')
-      }, 900)
+      }, 850)
     } else {
       pushLog(`[RCON] Executed "${cmd}" on Paper 26.3`)
     }
   }
 
   return (
-    <div className="h-full w-full bg-[#060607] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+    <div className="h-full w-full bg-[#111214] text-zinc-100 p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
+          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
           <span
             className="h-2 w-2 rounded-full"
             style={{
-              background: status === 'online' ? '#22c55e' : status === 'restarting' ? '#f59e0b' : '#ef4444',
+              background: status === 'online' ? '#10b981' : status === 'restarting' ? '#f59e0b' : '#ef4444',
             }}
           />
-          <span className="uppercase tracking-wider text-[11px] text-white/80">
+          <span className="uppercase tracking-wider text-[11px] text-zinc-200">
             Indian Node · {status}
           </span>
         </div>
@@ -79,29 +94,29 @@ function KryinCraftDemo() {
           <button
             type="button"
             onClick={() => runCommand('start')}
-            className="px-2.5 py-1 rounded border border-white/15 text-[10px] uppercase hover:bg-white hover:text-black transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-white/15 text-[10px] uppercase hover:bg-white hover:text-black active:scale-95 transition-[transform,background-color,color] duration-150"
           >
-            Start
+            <Play className="w-2.5 h-2.5" /> Start
           </button>
           <button
             type="button"
             onClick={() => runCommand('restart')}
-            className="px-2.5 py-1 rounded border border-white/15 text-[10px] uppercase hover:bg-white hover:text-black transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-white/15 text-[10px] uppercase hover:bg-white hover:text-black active:scale-95 transition-[transform,background-color,color] duration-150"
           >
-            Restart
+            <RotateCw className="w-2.5 h-2.5" /> Restart
           </button>
           <button
             type="button"
             onClick={() => runCommand('stop')}
-            className="px-2.5 py-1 rounded border border-white/15 text-[10px] uppercase hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-white/15 text-[10px] uppercase hover:bg-rose-500 hover:border-rose-500 hover:text-white active:scale-95 transition-[transform,background-color,color] duration-150"
           >
-            Stop
+            <Square className="w-2.5 h-2.5" /> Stop
           </button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto my-3 space-y-1.5 text-[11px] text-white/75 leading-relaxed pr-1">
-        {logs.length ? logs.map((line, i) => <div key={i}>{line}</div>) : <div className="text-white/30">Console cleared.</div>}
+      <div className="flex-1 overflow-y-auto my-3 space-y-1.5 text-[11px] text-zinc-300 leading-relaxed pr-1">
+        {logs.length ? logs.map((line, i) => <div key={i}>{line}</div>) : <div className="text-zinc-500">Console cleared.</div>}
       </div>
 
       <form
@@ -112,19 +127,19 @@ function KryinCraftDemo() {
         }}
         className="flex items-center gap-2 border-t border-white/10 pt-3"
       >
-        <span className="text-[#8B5CF6]">&gt;</span>
+        <ChevronRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder='Try "tps", "list", "say hello"...'
-          className="flex-1 bg-transparent text-white placeholder:text-white/30 focus:outline-none text-xs"
+          placeholder='Type "tps", "list", "say hello"...'
+          className="flex-1 bg-transparent text-white placeholder:text-zinc-500 focus:outline-none text-xs"
         />
         <button
           type="submit"
-          className="px-3 py-1 rounded bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform"
+          className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform duration-150"
         >
-          Send
+          <Send className="w-2.5 h-2.5" /> Send
         </button>
       </form>
     </div>
@@ -141,25 +156,28 @@ function SupabasePingerDemo() {
   const triggerPing = () => {
     setPinging(true)
     window.setTimeout(() => {
-      const ms = 112 + Math.floor(Math.random() * 68)
+      const ms = 108 + Math.floor(Math.random() * 64)
       setRuns((prev) => [
         { status: '200 OK', ms, msg: 'Supabase awake · 60-day inactivity timer reset' },
         ...prev.slice(0, 3),
       ])
       setPinging(false)
-    }, 420)
+    }, 380)
   }
 
   return (
-    <div className="h-full w-full bg-[#060607] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <span className="text-white/80 uppercase tracking-wider text-[11px]">Workflow Generator Sandbox</span>
+    <div className="h-full w-full bg-[#ffffff] text-[#111113] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e6e4de] pb-3">
+        <span className="inline-flex items-center gap-2 text-[#111113] font-semibold uppercase tracking-wider text-[11px]">
+          <Activity className="w-3.5 h-3.5 text-emerald-600" />
+          Workflow Sandbox
+        </span>
         <div className="flex items-center gap-2">
           <select
             value={cron}
             onChange={(e) => setCron(e.target.value)}
             aria-label="Cron schedule"
-            className="bg-[#111] border border-white/15 rounded px-2 py-1 text-[10px] text-white"
+            className="bg-[#f5f4f0] border border-[#dfddd6] rounded-md px-2 py-1 text-[11px] text-[#111113]"
           >
             <option value="0 6 */3 * *">Every 3 days</option>
             <option value="0 6 * * *">Daily</option>
@@ -169,14 +187,15 @@ function SupabasePingerDemo() {
             type="button"
             onClick={triggerPing}
             disabled={pinging}
-            className="px-3 py-1 rounded bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#111113] text-white text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform duration-150"
           >
+            <Play className="w-2.5 h-2.5" />
             {pinging ? 'Pinging...' : 'Test Ping'}
           </button>
         </div>
       </div>
 
-      <pre className="my-3 rounded-lg bg-[#0d0d0f] border border-white/10 p-3 text-[10.5px] text-white/75 overflow-x-auto leading-relaxed">
+      <pre className="my-3 rounded-xl bg-[#f7f6f2] border border-[#e6e4de] p-3.5 text-[10.5px] text-[#27272a] overflow-x-auto leading-relaxed">
 {`on:
   schedule:
     - cron: "${cron}"
@@ -186,11 +205,13 @@ steps:
   - run: git commit -m "chore(keepalive) [skip ci]"`}
       </pre>
 
-      <div className="space-y-1.5 border-t border-white/10 pt-2.5 text-[11px]">
+      <div className="space-y-1.5 border-t border-[#e6e4de] pt-2.5 text-[11px]">
         {runs.map((r, i) => (
-          <div key={i} className="flex items-center justify-between text-white/75">
-            <span className="text-emerald-400">{r.status} · {r.ms}ms</span>
-            <span className="text-white/45 truncate ml-3">{r.msg}</span>
+          <div key={i} className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <Check className="w-3 h-3" /> {r.status} · {r.ms}ms
+            </span>
+            <span className="text-[#71717a] truncate ml-3">{r.msg}</span>
           </div>
         ))}
       </div>
@@ -218,8 +239,8 @@ function TurboCDemo() {
   }
 
   return (
-    <div className="h-full w-full bg-[#060a14] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-400/20 pb-3">
+    <div className="h-full w-full bg-[#0b152a] text-blue-100 p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-300/20 pb-3">
         <div className="flex items-center gap-1.5">
           {(['hello', 'fib', 'stars'] as const).map((k) => (
             <button
@@ -229,8 +250,8 @@ function TurboCDemo() {
                 setPreset(k)
                 setOutput('Ready — press Run (Ctrl+F9).')
               }}
-              className={`px-2.5 py-1 rounded text-[10px] uppercase border transition-colors ${
-                preset === k ? 'bg-blue-600 border-blue-500 text-white' : 'border-white/15 text-white/60 hover:text-white'
+              className={`px-2.5 py-1 rounded-md text-[10px] uppercase border transition-colors ${
+                preset === k ? 'bg-blue-600 border-blue-500 text-white' : 'border-white/15 text-blue-200/70 hover:text-white'
               }`}
             >
               {k}.cpp
@@ -240,17 +261,17 @@ function TurboCDemo() {
         <button
           type="button"
           onClick={() => setOutput(snippets[preset].out)}
-          className="px-3 py-1 rounded bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white text-[#0b152a] text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform duration-150"
         >
-          Run (Ctrl+F9)
+          <Play className="w-2.5 h-2.5" /> Run (Ctrl+F9)
         </button>
       </div>
 
-      <pre className="my-3 rounded-lg bg-[#0b1f52] border border-blue-400/30 p-3 text-[11px] text-blue-100 leading-relaxed overflow-x-auto">
+      <pre className="my-3 rounded-xl bg-[#112554] border border-blue-400/25 p-3.5 text-[11px] text-blue-50 leading-relaxed overflow-x-auto">
         {snippets[preset].code}
       </pre>
 
-      <pre className="rounded-lg bg-black border border-white/10 p-3 text-[11px] text-emerald-300 leading-relaxed whitespace-pre-wrap">
+      <pre className="rounded-xl bg-[#050811] border border-white/10 p-3 text-[11px] text-emerald-300 leading-relaxed whitespace-pre-wrap">
         {output}
       </pre>
     </div>
@@ -286,42 +307,48 @@ function SmartCampusDemo() {
   const pct = ((present / total) * 100).toFixed(1)
 
   return (
-    <div className="h-full w-full bg-[#060607] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <span className="uppercase tracking-wider text-[11px] text-white/80">Dynamic QR Session · CS-301</span>
-        <span className="text-[11px] text-[#8B5CF6]">Rotates in {seconds}s</span>
+    <div className="h-full w-full bg-white text-[#111113] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#e6e4de] pb-3">
+        <span className="inline-flex items-center gap-2 uppercase tracking-wider text-[11px] font-semibold">
+          <QrCode className="w-3.5 h-3.5 text-[#2563eb]" />
+          Dynamic QR · CS-301
+        </span>
+        <span className="text-[11px] text-[#2563eb] font-medium">Rotates in {seconds}s</span>
       </div>
 
       <div className="my-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-        <div className="rounded-xl border border-white/15 bg-white/[0.03] p-4 text-center">
-          <div className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Active Signed Token</div>
-          <div className="text-lg font-bold tracking-wider text-white">{token}</div>
-          <div className="mt-3 h-1 w-full bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#8B5CF6] transition-all duration-300" style={{ width: `${(seconds / 15) * 100}%` }} />
+        <div className="rounded-xl border border-[#e6e4de] bg-[#f7f6f2] p-4 text-center">
+          <div className="text-[10px] uppercase tracking-widest text-[#71717a] mb-1">Active Signed Token</div>
+          <div className="text-lg font-bold tracking-wider text-[#111113]">{token}</div>
+          <div className="mt-3 h-1.5 w-full bg-[#e6e4de] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#2563eb] transition-[width] duration-300"
+              style={{ width: `${(seconds / 15) * 100}%` }}
+            />
           </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="text-white/45 text-[10px] uppercase tracking-widest">Live Attendance Rate</div>
-          <div className="text-3xl font-bold text-white">{pct}%</div>
-          <div className="text-white/55 text-[11px]">{present} / {total} students verified</div>
+        <div className="space-y-1.5">
+          <div className="text-[#71717a] text-[10px] uppercase tracking-widest">Live Attendance Rate</div>
+          <div className="text-3xl font-bold text-[#111113]">{pct}%</div>
+          <div className="text-[#52525b] text-[11px]">{present} / {total} students verified</div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-[#e6e4de] pt-3">
         <button
           type="button"
           onClick={() => setPresent((p) => (p < total ? p + 1 : 52))}
-          className="px-3 py-1.5 rounded bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#111113] text-white text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform duration-150"
         >
-          Simulate Student Scan
+          <UserCheck className="w-3 h-3" /> Simulate Scan
         </button>
         <button
           type="button"
           onClick={rotateToken}
-          className="px-3 py-1.5 rounded border border-white/20 text-white/80 text-[10px] uppercase tracking-wider hover:bg-white hover:text-black transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#d4d1c9] text-[#27272a] text-[10px] uppercase tracking-wider hover:bg-[#f4f3ef] active:scale-95 transition-[transform,background-color] duration-150"
         >
-          Rotate QR Now
+          <RotateCw className="w-3 h-3" /> Rotate QR
         </button>
       </div>
     </div>
@@ -338,10 +365,13 @@ function BalanceGuildDemo() {
   }
 
   return (
-    <div className="h-full w-full bg-[#060607] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <span className="uppercase tracking-wider text-[11px] text-white/80">RBAC Staff Permission Inspector</span>
-        <span className="text-amber-300 text-[11px]">balancedguild.com</span>
+    <div className="h-full w-full bg-white text-[#111113] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#e6e4de] pb-3">
+        <span className="inline-flex items-center gap-2 uppercase tracking-wider text-[11px] font-semibold">
+          <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+          RBAC Permission Matrix
+        </span>
+        <span className="text-amber-700 text-[11px] font-medium">balancedguild.com</span>
       </div>
 
       <div className="flex flex-wrap gap-2 my-3">
@@ -350,8 +380,8 @@ function BalanceGuildDemo() {
             key={r}
             type="button"
             onClick={() => setRole(r)}
-            className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider border transition-colors ${
-              role === r ? 'bg-white text-black border-white font-semibold' : 'border-white/15 text-white/60 hover:text-white'
+            className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider border active:scale-95 transition-[transform,background-color,color] duration-150 ${
+              role === r ? 'bg-[#111113] text-white border-[#111113] font-semibold' : 'border-[#dfddd6] text-[#52525b] hover:text-[#111113]'
             }`}
           >
             {r}
@@ -361,16 +391,16 @@ function BalanceGuildDemo() {
 
       <div className="grid grid-cols-2 gap-2 flex-1">
         {perms[role].map((p) => (
-          <div key={p} className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[11px] text-white/80 flex items-center gap-2">
-            <span className="text-amber-400">✓</span>
+          <div key={p} className="rounded-lg border border-[#e6e4de] bg-[#faf9f6] px-3 py-2.5 text-[11px] text-[#27272a] flex items-center gap-2">
+            <Check className="w-3 h-3 text-emerald-600 shrink-0" />
             <span>{p}</span>
           </div>
         ))}
       </div>
 
-      <div className="border-t border-white/10 pt-2.5 mt-3 text-[10px] uppercase tracking-wider text-white/40 flex justify-between">
-        <span>Modes: Duels · Crystal PvP · Manhunt · FFA</span>
-        <span>SQLite + Workers</span>
+      <div className="border-t border-[#e6e4de] pt-2.5 mt-3 text-[10px] uppercase tracking-wider text-[#71717a] flex justify-between">
+        <span>Duels · Crystal PvP · Manhunt · FFA</span>
+        <span>Node 24 + SQLite</span>
       </div>
     </div>
   )
@@ -385,15 +415,18 @@ function CaptionDemo() {
   ]
 
   return (
-    <div className="h-full w-full bg-[#060607] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <span className="uppercase tracking-wider text-[11px] text-white/80">Agentic Caption Pipeline</span>
+    <div className="h-full w-full bg-white text-[#111113] p-4 sm:p-5 flex flex-col justify-between font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#e6e4de] pb-3">
+        <span className="inline-flex items-center gap-2 uppercase tracking-wider text-[11px] font-semibold">
+          <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+          Agentic Caption Pipeline
+        </span>
         <button
           type="button"
           onClick={() => setStep((s) => (s + 1) % stages.length)}
-          className="px-3 py-1 rounded bg-white text-black text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform"
+          className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-[#111113] text-white text-[10px] font-semibold uppercase tracking-wider active:scale-95 transition-transform duration-150"
         >
-          Next Stage →
+          Next Stage <ChevronRight className="w-3 h-3" />
         </button>
       </div>
 
@@ -403,8 +436,10 @@ function CaptionDemo() {
             key={st.label}
             type="button"
             onClick={() => setStep(idx)}
-            className={`w-full text-left rounded-lg border p-3 transition-colors ${
-              idx === step ? 'border-[#8B5CF6] bg-[#6D28D9]/15 text-white' : 'border-white/10 bg-white/[0.02] text-white/50 hover:text-white/80'
+            className={`w-full text-left rounded-xl border p-3 transition-[background-color,border-color,color] duration-180 ${
+              idx === step
+                ? 'border-[#111113] bg-[#111113] text-white'
+                : 'border-[#e6e4de] bg-[#faf9f6] text-[#52525b] hover:border-[#c8c5bc]'
             }`}
           >
             <div className="text-[11px] font-semibold">{st.label}</div>
@@ -413,7 +448,7 @@ function CaptionDemo() {
         ))}
       </div>
 
-      <div className="border-t border-white/10 pt-2.5 text-[10px] uppercase tracking-wider text-white/40 flex justify-between">
+      <div className="border-t border-[#e6e4de] pt-2.5 text-[10px] uppercase tracking-wider text-[#71717a] flex justify-between">
         <span>AMD Developer Hackathon</span>
         <span>Gemini + Gemma Auto-Fallback</span>
       </div>
