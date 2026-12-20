@@ -14,7 +14,7 @@ export default function V3Journey() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 160, damping: 28 })
 
   return (
-    <section id="v3-journey" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
+    <section id="v3-journey" className="relative z-10 scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left: Scroll-Driven Top-to-Bottom Timeline Rail */}
         <div className="lg:col-span-7">
@@ -30,10 +30,10 @@ export default function V3Journey() {
 
           <div ref={timelineRef} className="relative pl-8 space-y-6">
             {/* Static track + scroll-driven top-down animated ink rail */}
-            <div className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-[#e6e4de] rounded-full" />
+            <div className="absolute left-[6px] top-2 bottom-2 w-[2px] bg-[#e6e4de] rounded-full" />
             <motion.div
               style={{ scaleY, transformOrigin: 'top center' }}
-              className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-[#111113] rounded-full"
+              className="absolute left-[6px] top-2 bottom-2 w-[2px] bg-[#111113] rounded-full"
             />
 
             {v3Data.timeline.map((item, idx) => (
@@ -43,7 +43,7 @@ export default function V3Journey() {
                 className="relative v3-card p-6"
               >
                 <span
-                  className="absolute -left-[34px] top-7 h-3 w-3 rounded-full border-2 border-[#faf9f6]"
+                  className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-[#faf9f6]"
                   style={{
                     backgroundColor: idx === v3Data.timeline.length - 1 ? '#2563eb' : '#111113',
                   }}
@@ -77,7 +77,7 @@ export default function V3Journey() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.dot }} />
-                      <span className="font-display font-semibold text-sm text-[#111113]">{item.name}</span>
+                      <span className="font-sans font-semibold text-sm tracking-[-0.015em] text-[#111113]">{item.name}</span>
                     </div>
                     <p className="text-xs text-[#71717a] mt-1 leading-relaxed">{item.detail}</p>
                   </div>

@@ -6,7 +6,7 @@ import { dropInProps } from './v3Motion'
 
 export default function V3About() {
   return (
-    <section id="v3-about" className="relative z-10 py-24 sm:py-32 px-5 sm:px-8">
+    <section id="v3-about" className="relative z-10 scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
         <motion.div {...dropInProps(0, 12, 0.36)} className="mb-10">
           <span className="v3-eyebrow">
@@ -48,14 +48,14 @@ export default function V3About() {
             </div>
           </motion.div>
 
-          <div className="lg:col-span-5 grid grid-cols-3 lg:grid-cols-1 gap-3.5">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
             {v3Data.about.stats.map(({ value, label }, idx) => (
               <motion.div
                 key={label}
                 {...dropInProps(idx + 1, 16, 0.42)}
-                className="v3-card v3-card-interactive p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                className="v3-card v3-card-interactive p-5 sm:p-6 flex flex-row sm:flex-col lg:flex-row items-center sm:items-start lg:items-center justify-between gap-2"
               >
-                <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111113]">
+                <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-[#111113]">
                   {value}
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717a]">

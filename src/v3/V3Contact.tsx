@@ -40,7 +40,7 @@ export default function V3Contact({ onNavigateHome }: V3ContactProps) {
   }
 
   return (
-    <section id="v3-contact" className="relative z-10 pt-24 pb-12 px-5 sm:px-8">
+    <section id="v3-contact" className="relative z-10 scroll-mt-20 pt-24 pb-12 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
         <motion.div {...dropInProps(0, 18, 0.48)} className="text-center mb-14">
           <span className="v3-eyebrow mb-4">
@@ -90,12 +90,12 @@ export default function V3Contact({ onNavigateHome }: V3ContactProps) {
                       href={item.href}
                       target={item.href.startsWith('http') ? '_blank' : undefined}
                       rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-                      className="font-display text-[15px] font-bold text-[#111113] hover:text-[#2563eb] transition-colors break-all block"
+                      className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-[#111113] hover:text-[#2563eb] transition-colors break-all block"
                     >
                       {item.display}
                     </a>
                   ) : (
-                    <span className="font-display text-[15px] font-bold text-[#111113] break-all block">
+                    <span className="font-sans text-[15px] font-semibold tracking-[-0.015em] text-[#111113] break-all block">
                       {item.display}
                     </span>
                   )}
