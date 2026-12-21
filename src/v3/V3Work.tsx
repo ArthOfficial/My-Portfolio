@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 
 import V3InteractiveDemo from './V3InteractiveDemo'
+import { DropHoverText, DropRevealMask } from './V3MotionText'
 import { CURRENT_YEAR, type V3Project, v3Data } from './v3Data'
 import { EASE_OUT, SPRING_SNAPPY, waveDelay } from './v3Motion'
 
@@ -286,7 +287,7 @@ function ProjectCardContent({
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-lg bg-[#f5f4f0] border border-[#e6e4de] px-2.5 py-1 font-mono text-[11px] text-[#3f3f46]"
+              className="v3-interactive-chip rounded-lg bg-[#f5f4f0] border border-[#e6e4de] px-2.5 py-1 font-mono text-[11px] text-[#3f3f46]"
             >
               {tech}
             </span>
@@ -299,30 +300,30 @@ function ProjectCardContent({
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="v3-btn v3-btn-primary !py-2 !px-4"
+              className="v3-btn v3-btn-primary v3-roll-trigger group !py-2 !px-4"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>Live App</span>
+              <ExternalLink className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
+              <DropHoverText text="Live App" />
             </a>
           ) : null}
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noreferrer"
-            className="v3-btn v3-btn-ghost !py-2 !px-4"
+            className="v3-btn v3-btn-ghost v3-roll-trigger group !py-2 !px-4"
           >
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>Source</span>
-            <ArrowUpRight className="w-3 h-3 text-[#71717a]" />
+            <DropHoverText text="Source" accentClassName="text-[#2563eb]" />
+            <ArrowUpRight className="w-3 h-3 text-[#71717a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563eb]" />
           </a>
           {stageMode !== 'demo' ? (
             <button
               type="button"
               onClick={() => onStageModeChange('demo')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] px-2 py-1.5"
+              className="v3-roll-trigger group inline-flex items-center gap-1 text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8] px-2 py-1.5"
             >
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Interactive Panel</span>
+              <Terminal className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
+              <DropHoverText text="Interactive Panel" accentClassName="text-[#1d4ed8]" />
             </button>
           ) : null}
         </div>
@@ -621,7 +622,7 @@ export default function V3Work() {
                 </span>
                 <div className="flex items-baseline gap-4">
                   <h2 className="font-display text-3xl xl:text-4xl font-bold tracking-[-0.03em] text-[#111113]">
-                    Shipped Systems
+                    <DropRevealMask delayIndex={0}>Shipped Systems</DropRevealMask>
                   </h2>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#71717a]">
                     {activeIndex < projects.length - 1 ? (

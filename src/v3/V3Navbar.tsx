@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Menu, Moon, X } from 'lucide-react'
 
+import { DropHoverText } from './V3MotionText'
 import { v3Data } from './v3Data'
 import { EASE_OUT, SPRING_SNAPPY } from './v3Motion'
 
@@ -83,17 +84,18 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
               setActiveHref(null)
               setMobileOpen(false)
             }}
-            className="inline-flex items-center gap-2.5 group rounded-lg py-1 pr-2"
+            className="v3-roll-trigger inline-flex items-center gap-2.5 group rounded-lg py-1 pr-2"
           >
-            <span className="w-8 h-8 rounded-[10px] bg-[#111113] flex items-center justify-center shadow-xs transition-transform duration-150 group-active:scale-95">
+            <span className="w-8 h-8 rounded-[10px] bg-[#111113] flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
               <svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <polygon points="15,5 18.2,5 11,26 7,26" fill="#FFFFFF" />
                 <polygon points="18.6,8.5 25,26 21,26 16.2,13.5" fill="#D4D4D8" />
                 <circle cx="16" cy="23.5" r="2.2" fill="#3B82F6" />
               </svg>
             </span>
-            <span className="font-display font-bold text-[15px] tracking-[-0.02em] text-[#111113]">
-              ARTH<span className="text-[#2563eb]">.</span>
+            <span className="font-display font-bold text-[15px] tracking-[-0.02em] text-[#111113] inline-flex items-baseline">
+              <DropHoverText text="ARTH" accentClassName="text-[#2563eb]" />
+              <span className="text-[#2563eb]">.</span>
             </span>
           </a>
         </div>
@@ -114,7 +116,7 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
                 aria-current={isCurrent ? 'page' : undefined}
                 onMouseEnter={() => setHoveredHref(href)}
                 onClick={() => setActiveHref(href)}
-                className="relative px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#52525b] hover:text-[#111113] transition-colors duration-150"
+                className="v3-roll-trigger relative px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#52525b] hover:text-[#111113] transition-colors duration-150"
               >
                 {isHighlighted ? (
                   <motion.span
@@ -124,7 +126,7 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
                   />
                 ) : null}
                 <span className={`relative z-10 ${isHighlighted ? 'text-[#111113]' : ''}`}>
-                  {label}
+                  <DropHoverText text={label} accentClassName="text-[#111113]" />
                 </span>
               </a>
             )
@@ -136,19 +138,19 @@ export default function V3Navbar({ onNavigateHome }: V3NavbarProps) {
           <button
             type="button"
             onClick={onNavigateHome}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e3e1da] bg-white px-3 py-1.5 text-xs font-medium text-[#52525b] hover:text-[#111113] hover:border-[#c8c5bc] active:scale-[0.97] transition-[transform,color,border-color] duration-150"
+            className="v3-roll-trigger group hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e3e1da] bg-white px-3 py-1.5 text-xs font-medium text-[#52525b] hover:text-[#111113] hover:border-[#c8c5bc] active:scale-[0.97] transition-[transform,color,border-color] duration-150"
             title="Switch to Dark v1 Homepage (/)"
           >
-            <Moon className="w-3.5 h-3.5 text-[#71717a]" />
-            <span>Dark v1</span>
+            <Moon className="w-3.5 h-3.5 text-[#71717a] transition-transform duration-200 group-hover:-rotate-12 group-hover:text-[#111113]" />
+            <DropHoverText text="Dark v1" accentClassName="text-[#111113]" />
           </button>
 
           <a
             href="#v3-contact"
-            className="hidden sm:inline-flex v3-btn v3-btn-primary !py-2 !px-4 !text-xs"
+            className="v3-roll-trigger group hidden sm:inline-flex v3-btn v3-btn-primary !py-2 !px-4 !text-xs"
           >
-            <span>Get in Touch</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <DropHoverText text="Get in Touch" />
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
           <button
