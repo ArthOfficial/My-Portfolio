@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight, FolderGit2, MapPin } from 'lucide-react'
 
+import { DropHoverText, DropRevealMask, KineticWordmark } from './V3MotionText'
 import { v3Data } from './v3Data'
 import { EASE_OUT, waveDelay } from './v3Motion'
 
@@ -31,101 +32,115 @@ export default function V3Hero() {
     >
       <motion.div style={{ y: smoothShift }} className="max-w-6xl mx-auto w-full my-auto">
         <div className="max-w-4xl space-y-7">
-          {/* Quiet availability & location line */}
+          {/* Quiet availability & location line descending from top */}
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.34, ease: EASE_OUT }}
+            transition={{ duration: 0.36, ease: EASE_OUT }}
             className="inline-flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px] font-medium text-[#52525b]"
           >
-            <span className="inline-flex items-center gap-2 text-[#111113]">
+            <span className="group inline-flex items-center gap-2 rounded-full border border-transparent hover:border-[#e5e4de] hover:bg-white/90 px-2.5 py-1 -ml-2.5 transition-[background-color,border-color] duration-200 text-[#111113]">
               <span className="relative flex h-2 w-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              {v3Data.brand.availability}
+              <span>{v3Data.brand.availability}</span>
             </span>
             <span className="text-[#d4d1c9]" aria-hidden="true">
               /
             </span>
-            <span className="inline-flex items-center gap-1 text-[#71717a]">
+            <span className="inline-flex items-center gap-1 text-[#71717a] hover:text-[#111113] transition-colors">
               <MapPin className="w-3.5 h-3.5" />
               {v3Data.brand.location}
             </span>
           </motion.div>
 
-          {/* Commanding Editorial Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: -20, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.48, delay: 0.04, ease: EASE_OUT }}
-            className="font-display font-bold text-[clamp(3.6rem,8.8vw,6.8rem)] leading-[0.94] tracking-[-0.04em] text-[#111113]"
-          >
-            Arth<span className="text-[#2563eb]">.</span>
-            <span className="block text-[#63636c] font-semibold text-[clamp(1.6rem,3.6vw,2.9rem)] tracking-[-0.03em] mt-3.5 leading-[1.14]">
-              Full-Stack &amp; AI Systems Engineer
-            </span>
-          </motion.h1>
+          {/* Commanding Interactive Editorial Headline dropping from top */}
+          <h1 className="font-display font-bold text-[clamp(3.6rem,8.8vw,6.8rem)] leading-[0.94] tracking-[-0.04em] text-[#111113]">
+            <KineticWordmark text="Arth" accentChar="." mode="mount" />
+            <DropRevealMask
+              mode="mount"
+              delayIndex={2}
+              delayOffset={0.04}
+              duration={0.48}
+              className="mt-3.5"
+            >
+              <span className="block text-[#63636c] font-semibold text-[clamp(1.6rem,3.6vw,2.9rem)] tracking-[-0.03em] leading-[1.14]">
+                <span className="v3-hover-phrase">Full-Stack</span> &amp;{' '}
+                <span className="v3-hover-phrase">AI Systems Engineer</span>
+              </span>
+            </DropRevealMask>
+          </h1>
 
-          {/* Focused Plain-Language Intro */}
-          <motion.p
-            initial={{ opacity: 0, y: -12, filter: 'blur(2px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.42, delay: 0.09, ease: EASE_OUT }}
-            className="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-2xl"
-          >
-            Creator of <strong className="text-[#111113] font-semibold">KryinLabs</strong>. I design and build
-            practical AI workspaces, zero-downtime cloud utilities, self-hosted platforms, and tactile web software.
-          </motion.p>
+          {/* Focused Plain-Language Intro with interactive hover keywords */}
+          <DropRevealMask mode="mount" delayIndex={3} delayOffset={0.05} duration={0.46}>
+            <p className="text-base sm:text-lg text-[#52525b] leading-relaxed max-w-2xl">
+              Creator of{' '}
+              <a
+                href={v3Data.brand.orgUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="v3-hover-phrase text-[#111113] font-semibold"
+              >
+                KryinLabs
+              </a>
+              . I design and build practical{' '}
+              <span className="v3-hover-phrase text-[#27272a] font-medium">AI workspaces</span>,{' '}
+              <span className="v3-hover-phrase text-[#27272a] font-medium">zero-downtime cloud utilities</span>,{' '}
+              <span className="v3-hover-phrase text-[#27272a] font-medium">self-hosted platforms</span>, and
+              responsive web software.
+            </p>
+          </DropRevealMask>
 
-          {/* Primary Actions */}
+          {/* Primary Actions with kinetic top-down hover roll */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, delay: 0.14, ease: EASE_OUT }}
+            transition={{ duration: 0.38, delay: 0.16, ease: EASE_OUT }}
             className="flex flex-wrap items-center gap-3 pt-1"
           >
-            <a href="#v3-work" className="v3-btn v3-btn-primary">
-              <span>Explore Work</span>
-              <ArrowDown className="w-3.5 h-3.5" />
+            <a href="#v3-work" className="v3-btn v3-btn-primary v3-roll-trigger group">
+              <DropHoverText text="Explore Work" />
+              <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
             <a
               href="https://github.com/ArthOfficial"
               target="_blank"
               rel="noreferrer"
-              className="v3-btn v3-btn-ghost"
+              className="v3-btn v3-btn-ghost v3-roll-trigger group"
             >
-              <FolderGit2 className="w-4 h-4 text-[#52525b]" />
-              <span>@ArthOfficial</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a]" />
+              <FolderGit2 className="w-4 h-4 text-[#52525b] group-hover:text-[#111113] transition-colors" />
+              <DropHoverText text="@ArthOfficial" accentClassName="text-[#2563eb]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563eb]" />
             </a>
             <a
               href={v3Data.brand.orgUrl}
               target="_blank"
               rel="noreferrer"
-              className="v3-btn v3-btn-ghost"
+              className="v3-btn v3-btn-ghost v3-roll-trigger group"
             >
-              <span>KryinLabs</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a]" />
+              <DropHoverText text="KryinLabs" accentClassName="text-[#2563eb]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2563eb]" />
             </a>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Clean Architectural Spec Strip (replaces side Live Snapshot clutter) */}
-      <div className="max-w-6xl mx-auto w-full mt-16 sm:mt-20 pt-7 border-t border-[#e6e4de] grid grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Interactive Architectural Spec Strip descending from top */}
+      <div className="max-w-6xl mx-auto w-full mt-16 sm:mt-20 pt-4 border-t border-[#e6e4de] grid grid-cols-2 lg:grid-cols-4 gap-6">
         {HERO_SPECS.map((item, idx) => (
           <motion.div
             key={item.label}
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.36, delay: waveDelay(idx, 0.16), ease: EASE_OUT }}
-            className="space-y-1"
+            transition={{ duration: 0.4, delay: waveDelay(idx, 0.18), ease: EASE_OUT }}
+            className="v3-spec-cell v3-roll-trigger group space-y-1 cursor-default"
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a] group-hover:text-[#2563eb] transition-colors">
               {item.label}
             </div>
             <div className="text-sm font-medium text-[#111113] tracking-[-0.01em]">
-              {item.value}
+              <DropHoverText text={item.value} accentClassName="text-[#2563eb]" />
             </div>
           </motion.div>
         ))}

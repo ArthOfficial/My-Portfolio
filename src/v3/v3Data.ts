@@ -244,8 +244,8 @@ export const v3Data = {
     },
     {
       num: '06',
-      title: 'Design Engineering',
-      desc: 'Crisp studio interfaces, responsive layouts, interactive demos, and tactile micro-interactions.',
+      title: 'PWAs & Browser DevTools',
+      desc: 'Offline-first progressive web apps, zero-dependency dashboards, and browser-native runtimes built to boot fast anywhere.',
     },
   ],
   stackGroups: [

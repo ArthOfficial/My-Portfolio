@@ -1,14 +1,15 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView } from 'motion/react'
 import {
+  AppWindow,
   Bot,
   Cpu,
   Database,
   Layers,
-  Palette,
   Server,
 } from 'lucide-react'
 
+import { DropHoverText, DropRevealMask, InteractiveSurfaceCard } from './V3MotionText'
 import { v3Data } from './v3Data'
 import { EASE_OUT, SPRING_LAYOUT, SPRING_SNAPPY, dropInProps, waveDelay } from './v3Motion'
 
@@ -64,11 +65,11 @@ const CAP_ITEMS: Array<{
   },
   {
     num: '06',
-    title: 'Design Engineering & Motion',
-    desc: 'Tactile interfaces guided by Emil Kowalski craft standards — interruptible springs, origin-aware popovers, and 60fps transitions.',
+    title: 'PWAs & Browser DevTools',
+    desc: 'Offline-first progressive web apps, zero-dependency consoles, and WebAssembly runtimes built to boot fast and work anywhere.',
     group: 'Frontend',
-    tags: ['Motion', 'CSS Architecture', 'Micro-Interactions'],
-    Icon: Palette,
+    tags: ['PWA', 'Service Workers', 'Browser APIs', 'DevTools'],
+    Icon: AppWindow,
   },
 ]
 
@@ -76,6 +77,8 @@ const FILTERS: CapFilter[] = ['All', 'Frontend', 'Backend', 'AI', 'Systems']
 
 export default function V3Capabilities() {
   const [filter, setFilter] = useState<CapFilter>('All')
+  const gridRef = useRef<HTMLDivElement>(null)
+  const isGridInView = useInView(gridRef, { once: true, amount: 0.12 })
 
   const visible =
     filter === 'All' ? CAP_ITEMS : CAP_ITEMS.filter((item) => item.group === filter)
@@ -86,22 +89,23 @@ export default function V3Capabilities() {
   return (
     <section id="v3-capabilities" className="relative z-10 scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          {...dropInProps(0, 16, 0.44)}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
-        >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="v3-eyebrow mb-3">
+            <motion.span {...dropInProps(0, 12, 0.36)} className="v3-eyebrow mb-3">
               <span className="v3-eyebrow-dot" />
               Capabilities &amp; Craft
-            </span>
+            </motion.span>
             <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111113]">
-              What I Engineer
+              <DropRevealMask delayIndex={1}>What I Engineer</DropRevealMask>
             </h2>
           </div>
 
           {/* Flying Filter Pills */}
-          <div className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-[#f3f2ee] border border-[#e5e4de]" role="tablist">
+          <motion.div
+            {...dropInProps(1, 12, 0.38)}
+            className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-[#f3f2ee] border border-[#e5e4de]"
+            role="tablist"
+          >
             {FILTERS.map((f) => {
               const isSelected = filter === f
               return (
@@ -111,7 +115,7 @@ export default function V3Capabilities() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilter(f)}
-                  className="relative px-3.5 py-1.5 rounded-full text-xs font-medium text-[#52525b] hover:text-[#111113] transition-colors active:scale-95"
+                  className="v3-roll-trigger relative px-3.5 py-1.5 rounded-full text-xs font-medium text-[#52525b] hover:text-[#111113] transition-colors active:scale-95"
                 >
                   {isSelected ? (
                     <motion.span
@@ -120,15 +124,18 @@ export default function V3Capabilities() {
                       className="absolute inset-0 rounded-full bg-white border border-[#e2e0d8] shadow-sm"
                     />
                   ) : null}
-                  <span className={`relative z-10 ${isSelected ? 'text-[#111113]' : ''}`}>{f}</span>
+                  <span className={`relative z-10 ${isSelected ? 'text-[#111113]' : ''}`}>
+                    <DropHoverText text={f} />
+                  </span>
                 </button>
               )
             })}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Top-to-Bottom Entering & Flying Reflow Grid */}
+        {/* Top-to-Bottom Descending & Flying Reflow Grid */}
         <motion.div
+          ref={gridRef}
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-16"
         >
@@ -137,54 +144,67 @@ export default function V3Capabilities() {
               <motion.div
                 key={num}
                 layout
-                initial={{ opacity: 0, y: -14, scale: 0.96, filter: 'blur(2px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: 10, scale: 0.96, filter: 'blur(2px)' }}
+                initial={{ opacity: 0, y: -26, scale: 0.96, filter: 'blur(2px)' }}
+                animate={
+                  isGridInView
+                    ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
+                    : { opacity: 0, y: -26, scale: 0.96, filter: 'blur(2px)' }
+                }
+                exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(2px)' }}
                 transition={{
                   layout: SPRING_LAYOUT,
-                  opacity: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
-                  y: { duration: 0.34, delay: waveDelay(idx), ease: EASE_OUT },
-                  scale: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
+                  opacity: { duration: 0.3, delay: waveDelay(idx), ease: EASE_OUT },
+                  y: { duration: 0.4, delay: waveDelay(idx), ease: EASE_OUT },
+                  scale: { duration: 0.32, delay: waveDelay(idx), ease: EASE_OUT },
+                  filter: { duration: 0.28, delay: waveDelay(idx), ease: EASE_OUT },
                 }}
-                className="v3-card v3-card-interactive p-6 flex flex-col justify-between min-h-[224px]"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="w-10 h-10 rounded-xl bg-[#f5f4f0] border border-[#e6e4de] flex items-center justify-center text-[#111113]">
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span className="font-mono text-xs text-[#a1a1aa]">{num}</span>
-                </div>
+                <InteractiveSurfaceCard className="v3-card v3-card-interactive p-6 min-h-[228px] h-full">
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="v3-icon-badge w-10 h-10 rounded-xl bg-[#f5f4f0] border border-[#e6e4de] flex items-center justify-center text-[#111113]">
+                        <Icon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
+                      </span>
+                      <span className="font-mono text-xs text-[#a1a1aa] group-hover:text-[#2563eb] transition-colors">
+                        <DropHoverText text={num} accentClassName="text-[#2563eb]" />
+                      </span>
+                    </div>
 
-                <div>
-                  <h3 className="font-sans text-[17px] font-semibold tracking-[-0.02em] text-[#111113] mb-2">{title}</h3>
-                  <p className="text-sm text-[#52525b] leading-relaxed">{desc}</p>
-                </div>
+                    <h3 className="font-sans text-[17px] font-semibold tracking-[-0.02em] text-[#111113] mb-2 transition-transform duration-200 group-hover:translate-x-0.5">
+                      <DropHoverText text={title} accentClassName="text-[#2563eb]" />
+                    </h3>
+                    <p className="text-sm text-[#52525b] leading-relaxed group-hover:text-[#3f3f46] transition-colors">
+                      {desc}
+                    </p>
+                  </div>
 
-                <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-[#f0efe9]">
-                  {tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-md bg-[#faf9f6] border border-[#e8e6e0] px-2 py-0.5 font-mono text-[10px] text-[#52525b]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-[#f0efe9]">
+                    {tags.map((t) => (
+                      <span
+                        key={t}
+                        className="v3-interactive-chip rounded-md bg-[#faf9f6] border border-[#e8e6e0] px-2 py-0.5 font-mono text-[10px] text-[#52525b]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </InteractiveSurfaceCard>
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
-      {/* Subtle Paper Marquee */}
+      {/* Interactive Paper Marquee */}
       <div className="v3-marquee-wrap overflow-hidden border-y border-[#e6e4de] bg-white/75 py-5 space-y-3 select-none">
         <div className="v3-marquee-l">
           {row1.map((item, idx) => (
             <span
               key={`r1-${idx}`}
-              className="mx-5 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#a1a1aa] hover:text-[#111113] transition-colors"
+              className="v3-marquee-item mx-5 inline-flex items-center font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#a1a1aa]"
             >
-              {item} <span className="text-[#2563eb]/45 mx-3">·</span>
+              <DropHoverText text={item} accentClassName="text-[#111113]" />
+              <span className="v3-marquee-dot text-[#2563eb]/45 mx-3">·</span>
             </span>
           ))}
         </div>
@@ -192,9 +212,10 @@ export default function V3Capabilities() {
           {row2.map((item, idx) => (
             <span
               key={`r2-${idx}`}
-              className="mx-5 font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#c4c2ba] hover:text-[#52525b] transition-colors"
+              className="v3-marquee-item mx-5 inline-flex items-center font-display text-xl sm:text-3xl font-semibold tracking-tight text-[#c4c2ba]"
             >
-              {item} <span className="text-[#d4d1c9] mx-3">/</span>
+              <DropHoverText text={item} accentClassName="text-[#2563eb]" />
+              <span className="text-[#d4d1c9] mx-3">/</span>
             </span>
           ))}
         </div>
